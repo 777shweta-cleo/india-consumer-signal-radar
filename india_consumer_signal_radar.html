@@ -1,0 +1,1278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>India Consumer Signal Radar · Daily Frequency & Emerging Formats</title>
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Chart.js via CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+  <!-- Inter & JetBrains Mono Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    .font-mono-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-variant-numeric: tabular-nums;
+    }
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-indigo-100 selection:text-indigo-900">
+
+  <!-- Toast Notification Banner (replaces alert()) -->
+  <div id="toastBanner" class="fixed bottom-5 right-5 z-50 hidden max-w-sm rounded-xl bg-slate-900 text-white px-4 py-3 shadow-xl border border-slate-700 text-sm flex items-center gap-3 transition-all">
+    <span class="h-2.5 w-2.5 rounded-full bg-emerald-400 shrink-0"></span>
+    <span id="toastMessage">Action completed.</span>
+  </div>
+
+  <!-- 1. TOP EXECUTIVE HEADER & STATUS BAR -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+        <!-- Brand & Subtitle -->
+        <div class="flex items-start sm:items-center gap-3">
+          <div class="h-10 w-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center shadow-sm shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z" />
+            </svg>
+          </div>
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <h1 class="text-lg sm:text-xl font-extrabold tracking-tight text-slate-900">India Consumer Signal Radar</h1>
+              <span id="syncStatusPill" class="inline-flex items-center gap-1.5 rounded-full bg-amber-50 border border-amber-200 px-2.5 py-0.5 text-[11px] font-semibold text-amber-800">
+                <span id="syncStatusDot" class="h-1.5 w-1.5 rounded-full bg-amber-500"></span>
+                <span id="syncStatusText">READY FOR GITHUB PAGES · AUTO-SYNCS ./data/daily_trends.json</span>
+              </span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-500 mt-0.5">
+              Daily Frequency Intelligence · Emerging Formats, Flavours, Ingredients &amp; Evolving Human Needs (India)
+            </p>
+          </div>
+        </div>
+
+        <!-- Pipeline Action Buttons -->
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="downloadSchemaBtn" type="button" class="inline-flex items-center gap-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 px-3.5 py-2 text-xs font-semibold transition border border-slate-200">
+            <svg class="w-4 h-4 text-slate-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+            </svg>
+            Download JSON Schema
+          </button>
+          <button id="openIngestModalBtn" type="button" class="inline-flex items-center gap-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white px-3.5 py-2 text-xs font-semibold shadow-sm transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+            </svg>
+            Ingest Daily CSV/JSON
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN WORKSPACE -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+    <!-- 2. MULTI-DIMENSIONAL COMMAND FILTER BAR -->
+    <section aria-label="Signal Filters" class="bg-white rounded-2xl border border-slate-200 p-4 shadow-xs space-y-4">
+      <!-- Top Row: View Mode Switcher & Time Window -->
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-3 border-b border-slate-100">
+        <!-- View Mode Switcher -->
+        <div class="inline-flex flex-wrap rounded-xl bg-slate-100 p-1 gap-1" role="tablist">
+          <button type="button" data-view-mode="all" class="view-mode-btn rounded-lg px-3 py-1.5 text-xs font-semibold bg-white text-indigo-700 shadow-xs transition">
+            All Signals (<span id="countAll">12</span>)
+          </button>
+          <button type="button" data-view-mode="Format" class="view-mode-btn rounded-lg px-3 py-1.5 text-xs font-semibold text-slate-600 hover:text-slate-900 transition">
+            Emerging Formats (<span id="countFormat">6</span>)
+          </button>
+          <button type="button" data-view-mode="Flavour/Ingredient" class="view-mode-btn rounded-lg px-3 py-1.5 text-xs font-semibold text-slate-600 hover:text-slate-900 transition">
+            Flavours &amp; Ingredients (<span id="countFlavour">6</span>)
+          </button>
+        </div>
+
+        <!-- Time Window Toggle -->
+        <div class="flex items-center gap-2">
+          <span class="text-xs font-medium text-slate-500">Frequency Window:</span>
+          <div class="inline-flex rounded-xl bg-slate-100 p-1 gap-1">
+            <button type="button" data-window="7" class="window-btn rounded-lg px-2.5 py-1 text-xs font-mono-num font-semibold text-slate-600 hover:text-slate-900 transition">7D</button>
+            <button type="button" data-window="14" class="window-btn rounded-lg px-2.5 py-1 text-xs font-mono-num font-semibold bg-white text-indigo-700 shadow-xs transition">14D</button>
+            <button type="button" data-window="30" class="window-btn rounded-lg px-2.5 py-1 text-xs font-mono-num font-semibold text-slate-600 hover:text-slate-900 transition">30D</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Row: Dropdowns & Search -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+        <!-- Category Filter -->
+        <div>
+          <label for="categoryFilter" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-1">Category</label>
+          <select id="categoryFilter" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-medium text-slate-800 focus:border-indigo-500 focus:bg-white focus:outline-none">
+            <option value="all">All Categories</option>
+            <option value="Food & Beverage">Food &amp; Beverage</option>
+            <option value="Beauty & Skincare">Beauty &amp; Skincare</option>
+            <option value="Personal Care">Personal Care</option>
+            <option value="Wellness & Supplements">Wellness &amp; Supplements</option>
+          </select>
+        </div>
+
+        <!-- Signal Source Filter -->
+        <div>
+          <label for="sourceFilter" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-1">Signal Source</label>
+          <select id="sourceFilter" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-medium text-slate-800 focus:border-indigo-500 focus:bg-white focus:outline-none">
+            <option value="all">All Sources (4-Channel Composite)</option>
+            <option value="qcomm">Quick Commerce (Blinkit / Zepto / Instamart)</option>
+            <option value="social">Social Commerce (IG Reels / YT Shorts)</option>
+            <option value="search">Google Trends India</option>
+            <option value="reddit">Reddit India (r/IndianSkincare, r/Fitness_India)</option>
+          </select>
+        </div>
+
+        <!-- Geography Cohort -->
+        <div>
+          <label for="geoFilter" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-1">India Geography Cohort</label>
+          <select id="geoFilter" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-medium text-slate-800 focus:border-indigo-500 focus:bg-white focus:outline-none">
+            <option value="all">Pan-India (All Cohorts)</option>
+            <option value="Metro Tier-1">Metro Tier-1 (Delhi NCR / Mumbai / Blr)</option>
+            <option value="Tier-2 & Bharat">Tier-2 &amp; Bharat Growth</option>
+          </select>
+        </div>
+
+        <!-- Search Input -->
+        <div>
+          <label for="searchInput" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-1">Search Signal / Active / Need</label>
+          <div class="relative">
+            <input id="searchInput" type="text" placeholder="e.g. Kokum, Spicule, Protein, HOCl..." class="w-full rounded-xl border border-slate-200 bg-slate-50 pl-8 pr-3 py-2 text-xs font-medium text-slate-800 placeholder:text-slate-400 focus:border-indigo-500 focus:bg-white focus:outline-none" />
+            <svg class="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-2.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. DYNAMIC KPI TELEMETRY STRIP -->
+    <section aria-label="Key Performance Metrics" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <!-- KPI 1 -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-xs">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-semibold text-slate-500">Daily Signal Frequency</span>
+          <span id="kpiVelocityBadge" class="inline-flex items-center rounded-lg bg-emerald-50 px-2 py-0.5 text-[11px] font-mono-num font-bold text-emerald-700 border border-emerald-200">
+            +42.8% (14D)
+          </span>
+        </div>
+        <div class="mt-2 flex items-baseline gap-2">
+          <span id="kpiTotalMentions" class="text-2xl font-extrabold font-mono-num text-slate-900">118,450</span>
+          <span class="text-xs text-slate-500">signals / day</span>
+        </div>
+        <p id="kpiMentionsSub" class="mt-1.5 text-[11px] text-slate-500">Across 12 active India consumer clusters</p>
+      </div>
+
+      <!-- KPI 2 -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-xs">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-semibold text-slate-500">Fastest Accelerating Signal</span>
+          <span id="kpiFastestSurge" class="inline-flex items-center rounded-lg bg-indigo-50 px-2 py-0.5 text-[11px] font-mono-num font-bold text-indigo-700 border border-indigo-200">
+            +68%
+          </span>
+        </div>
+        <div id="kpiFastestName" class="mt-2 text-sm font-bold text-slate-900 line-clamp-1">
+          Spicule (Hydrolyzed Sponge) Serums
+        </div>
+        <p id="kpiFastestType" class="mt-1.5 text-[11px] text-slate-500">Format · Beauty &amp; Skincare</p>
+      </div>
+
+      <!-- KPI 3 -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-xs">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-semibold text-slate-500">Cross-Channel Convergence</span>
+          <span class="inline-flex items-center rounded-lg bg-slate-100 px-2 py-0.5 text-[11px] font-mono-num font-semibold text-slate-700">
+            ~11 Days Avg
+          </span>
+        </div>
+        <div class="mt-2 text-sm font-bold text-slate-900">
+          Reddit → Search → Q-Commerce
+        </div>
+        <p class="mt-1.5 text-[11px] text-slate-500">Lead-time from niche chatter to 10-min cart</p>
+      </div>
+
+      <!-- KPI 4 -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-xs">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-semibold text-slate-500">Dominant Human Need Thesis</span>
+          <span class="inline-flex items-center rounded-lg bg-violet-50 px-2 py-0.5 text-[11px] font-semibold text-violet-700 border border-violet-200">
+            Macro Shift
+          </span>
+        </div>
+        <div id="kpiDominantThesis" class="mt-2 text-sm font-bold text-slate-900">
+          Functional Indulgence &amp; Barrier Repair
+        </div>
+        <p class="mt-1.5 text-[11px] text-slate-500">Zero-compromise actives in familiar Indian formats</p>
+      </div>
+    </section>
+
+    <!-- 4. INTERACTIVE DAILY FREQUENCY TRAJECTORY CHART -->
+    <section aria-label="Daily Frequency Trajectory" class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3 mb-4">
+        <div>
+          <h2 class="text-base font-bold text-slate-900">Daily Signal Frequency Trajectory (India)</h2>
+          <p class="text-xs text-slate-500">Track daily mention velocity across Quick Commerce, Social Commerce, Google Trends IN, and Reddit India</p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <!-- Single Trend Selector -->
+          <select id="chartSignalSelector" class="rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-800 focus:border-indigo-500 focus:bg-white focus:outline-none max-w-[260px]">
+            <option value="composite">Plot: All Filtered Signals (Composite)</option>
+          </select>
+
+          <!-- Chart Mode Toggle -->
+          <div class="inline-flex rounded-xl bg-slate-100 p-1 gap-1">
+            <button type="button" data-chart-mode="channels" class="chart-mode-btn rounded-lg px-2.5 py-1 text-xs font-semibold bg-white text-indigo-700 shadow-xs transition">
+              Channel Breakdown
+            </button>
+            <button type="button" data-chart-mode="aggregate" class="chart-mode-btn rounded-lg px-2.5 py-1 text-xs font-semibold text-slate-600 hover:text-slate-900 transition">
+              Aggregate Daily Volume
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Responsive Chart Container -->
+      <div class="relative w-full h-72 sm:h-80">
+        <canvas id="frequencyChart"></canvas>
+      </div>
+    </section>
+
+    <!-- 5. EMERGING FORMATS, FLAVOURS & INGREDIENTS MATRIX -->
+    <section aria-label="Emerging Formats and Ingredients Matrix" class="space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+        <div>
+          <h2 class="text-base sm:text-lg font-bold text-slate-900">Emerging Formats, Flavours &amp; Bio-Active Ingredients Matrix</h2>
+          <p class="text-xs text-slate-500">Click any signal card to open the deep-dive consumer behavior, pricing &amp; verbatim inspector</p>
+        </div>
+        <span id="matrixResultsLabel" class="text-xs font-semibold text-slate-600 bg-white border border-slate-200 rounded-full px-3 py-1 self-start sm:self-auto">
+          Showing 12 signals
+        </span>
+      </div>
+
+      <!-- Cards Grid -->
+      <div id="signalsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <!-- Populated dynamically by JavaScript -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-white border-t border-slate-200 mt-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+      <span>India Consumer Signal Radar · Static-First Architecture for GitHub Pages</span>
+      <span id="lastUpdatedLabel" class="font-mono-num">Dataset Date: 2026-12-06</span>
+    </div>
+  </footer>
+
+  <!-- 6. SLIDE-OVER DEEP-DIVE INSPECTOR DRAWER -->
+  <div id="drawerBackdrop" class="fixed inset-0 bg-slate-900/40 backdrop-blur-xs z-40 hidden transition-opacity"></div>
+  <aside id="inspectorDrawer" class="fixed inset-y-0 right-0 z-50 w-full max-w-xl bg-white shadow-2xl border-l border-slate-200 transform translate-x-full transition-transform duration-300 flex flex-col">
+    <!-- Drawer Header -->
+    <div class="px-6 py-4 border-b border-slate-200 flex items-start justify-between gap-4 bg-slate-50">
+      <div>
+        <div class="flex flex-wrap items-center gap-2 mb-1">
+          <span id="drawerCategoryBadge" class="rounded-md bg-indigo-50 text-indigo-700 border border-indigo-200 px-2 py-0.5 text-[11px] font-semibold">Category</span>
+          <span id="drawerTypeBadge" class="rounded-md bg-emerald-50 text-emerald-700 border border-emerald-200 px-2 py-0.5 text-[11px] font-semibold">Type</span>
+          <span id="drawerGeoBadge" class="rounded-md bg-slate-200/70 text-slate-700 px-2 py-0.5 text-[11px] font-medium">Pan-India</span>
+        </div>
+        <h3 id="drawerTitle" class="text-lg font-extrabold text-slate-900 leading-snug">Signal Title</h3>
+      </div>
+      <button id="closeDrawerBtn" type="button" class="rounded-xl p-2 text-slate-500 hover:text-slate-900 hover:bg-slate-200/70 transition" aria-label="Close drawer">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Drawer Scrollable Content -->
+    <div class="flex-1 overflow-y-auto p-6 space-y-6">
+      <!-- Top Metrics Row -->
+      <div class="grid grid-cols-3 gap-3">
+        <div class="rounded-xl bg-slate-50 border border-slate-200 p-3">
+          <div class="text-[11px] font-medium text-slate-500">Daily Mentions</div>
+          <div id="drawerDailyFreq" class="mt-1 text-lg font-extrabold font-mono-num text-slate-900">0</div>
+        </div>
+        <div class="rounded-xl bg-emerald-50/70 border border-emerald-200 p-3">
+          <div class="text-[11px] font-medium text-emerald-800">14D Velocity</div>
+          <div id="drawerVelocity" class="mt-1 text-lg font-extrabold font-mono-num text-emerald-700">+0%</div>
+        </div>
+        <div class="rounded-xl bg-indigo-50/70 border border-indigo-200 p-3">
+          <div class="text-[11px] font-medium text-indigo-800">Price Sweet-Spot</div>
+          <div id="drawerPriceBand" class="mt-1 text-sm font-extrabold font-mono-num text-indigo-900">₹0</div>
+        </div>
+      </div>
+
+      <!-- Key Flavour / Active Profile -->
+      <div class="rounded-xl border border-slate-200 p-4 space-y-2">
+        <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500">Hero Flavour / Bio-Active Formulation</h4>
+        <p id="drawerActiveProfile" class="text-sm font-semibold text-slate-900"></p>
+        <p id="drawerPackFormat" class="text-xs text-slate-600"></p>
+      </div>
+
+      <!-- Evolving Human Need & Behavior -->
+      <div class="rounded-xl bg-amber-50/60 border border-amber-200/80 p-4 space-y-1.5">
+        <h4 class="text-xs font-bold uppercase tracking-wider text-amber-900">Evolving Human Need &amp; Behavioral Shift</h4>
+        <p id="drawerHumanNeed" class="text-sm font-semibold text-slate-900"></p>
+        <p id="drawerBehaviorDetail" class="text-xs text-slate-700 leading-relaxed"></p>
+      </div>
+
+      <!-- Channel Mix Breakdown -->
+      <div class="space-y-2.5">
+        <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500">4-Channel Daily Signal Attribution</h4>
+        <div id="drawerChannelBars" class="space-y-2"></div>
+      </div>
+
+      <!-- Mini Sparkline Chart inside Drawer -->
+      <div class="rounded-xl border border-slate-200 p-4">
+        <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3">14-Day Daily Frequency Curve</h4>
+        <div class="h-40 w-full">
+          <canvas id="drawerSparklineChart"></canvas>
+        </div>
+      </div>
+
+      <!-- Verbatim Consumer Signals -->
+      <div class="space-y-2.5">
+        <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500">Captured India Verbatim Signals</h4>
+        <div id="drawerVerbatims" class="space-y-2"></div>
+      </div>
+
+      <!-- Strategic White-Space Opportunity -->
+      <div class="rounded-xl bg-indigo-950 text-white p-4 space-y-1.5">
+        <div class="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-indigo-300">
+          <span>Brand White-Space &amp; Launch Playbook</span>
+        </div>
+        <p id="drawerWhiteSpace" class="text-xs sm:text-sm text-slate-100 leading-relaxed"></p>
+      </div>
+    </div>
+  </aside>
+
+  <!-- INGEST CSV/JSON MODAL -->
+  <div id="ingestModal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl border border-slate-200 max-w-lg w-full p-6 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-extrabold text-slate-900">Ingest Daily Trend Signals (JSON / CSV)</h3>
+        <button id="closeIngestModalBtn" type="button" class="text-slate-400 hover:text-slate-700 p-1">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <p class="text-xs text-slate-600 leading-relaxed">
+        Paste a JSON array of trend objects (matching <code class="bg-slate-100 px-1 py-0.5 rounded font-mono-num">daily_trends.json</code>) or upload a local file to update the dashboard immediately.
+      </p>
+      <div>
+        <input id="ingestFileInput" type="file" accept=".json,.csv" class="block w-full text-xs text-slate-600 file:mr-3 file:py-2 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-indigo-50 file:text-indigo-700 hover:file:bg-indigo-100" />
+      </div>
+      <textarea id="ingestTextarea" rows="6" placeholder='[{"id":"custom-1","title":"Gondhoraj Lime Electrolyte Fizz","type":"Flavour/Ingredient","category":"Food & Beverage","geo":"Pan-India","dailyMentions":8400,"velocity14d":49,"activeProfile":"Gondhoraj Lime Extract + Pink Salt + Magnesium","packFormat":"250ml Slim Can · ₹60","humanNeed":"Hyper-local Indian citrus hydration without sugar","behaviorDetail":"Replacing sugary lemon sodas in afternoon Blinkit orders","channels":{"qcomm":38,"social":31,"search":19,"reddit":12},"verbatims":["r/indiasocial: Gondhoraj fizz tastes like Kolkata summers in a can"],"whiteSpace":"Launch 4-pack Q-Commerce bundle for Tier-1 metros"}]' class="w-full rounded-xl border border-slate-200 bg-slate-50 p-3 text-xs font-mono-num text-slate-800 focus:border-indigo-500 focus:bg-white focus:outline-none"></textarea>
+      <div class="flex items-center justify-end gap-2 pt-2">
+        <button id="cancelIngestBtn" type="button" class="rounded-xl px-4 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-100">Cancel</button>
+        <button id="applyIngestBtn" type="button" class="rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 text-xs font-semibold shadow-sm">Apply to Radar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- APPLICATION SCRIPT -->
+  <script>
+    // Embedded late-2026 India Consumer Signal Dataset (12 signals: 6 Formats + 6 Flavours/Ingredients)
+    const EMBEDDED_INDIA_SIGNALS = [
+      {
+        id: 'sparkling-protein-water',
+        title: 'Sparkling Protein & Prebiotic Water',
+        type: 'Flavour/Ingredient',
+        category: 'Food & Beverage',
+        geo: 'Metro Tier-1',
+        dailyMentions: 12850,
+        velocity14d: 58,
+        activeProfile: 'Clear Whey Isolate (15g) + Chicory Inulin + Alphonso / Kala Khatta',
+        packFormat: '330ml Chilled Can · ₹110–₹140 per unit',
+        humanNeed: 'Light, refreshing protein intake without heavy milky shakes',
+        behaviorDetail: 'Urban gym-goers and office workers ordering chilled clear protein cans on Blinkit/Zepto at 4 PM instead of sugary iced teas or heavy whey shakes.',
+        channels: { qcomm: 41, social: 29, search: 18, reddit: 12 },
+        dailySeries14d: [7400, 7750, 8100, 8450, 8900, 9200, 9650, 10100, 10450, 10900, 11350, 11800, 12300, 12850],
+        verbatims: [
+          'r/Fitness_India: "Clear whey sparkling water in Kala Khatta flavour is a cheat code for hitting 130g protein in Indian summer."',
+          'Zepto Search Spike: +190% WoW queries for "clear protein drink" across Bengaluru & Gurgaon.'
+        ],
+        whiteSpace: 'Introduce nostalgic Indian fruit profiles (Jamun, Kokum, Gondhoraj) with 15g clear protein and zero milky aftertaste.'
+      },
+      {
+        id: 'spicule-microneedling-serums',
+        title: 'Spicule (Hydrolyzed Sponge) Bio-Microneedling Serums',
+        type: 'Format',
+        category: 'Beauty & Skincare',
+        geo: 'Metro Tier-1',
+        dailyMentions: 14200,
+        velocity14d: 68,
+        activeProfile: '100–300ppm Hydrolyzed Freshwater Sponge Spicules + Cica + Niacinamide',
+        packFormat: '30ml Airless Pump · ₹699–₹999',
+        humanNeed: 'At-home clinical acne-scar & pore resurfacing without dermatologist clinic visits',
+        behaviorDetail: 'K-beauty spillover validated on r/IndianSkincareAddicts; consumers seeking tingling "liquid microneedle" formats that boost active absorption overnight.',
+        channels: { qcomm: 22, social: 42, search: 21, reddit: 15 },
+        dailySeries14d: [7600, 8000, 8450, 8950, 9400, 9900, 10450, 11000, 11500, 12050, 12600, 13150, 13650, 14200],
+        verbatims: [
+          'r/IndianSkincareAddicts: "Started 100-shot spicule booster twice a week—post-acne PIH faded twice as fast as plain niacinamide."',
+          'Instagram Reels: 4.2M+ views on "tingly liquid microneedling test" by Indian derm-influencers.'
+        ],
+        whiteSpace: 'Pair low-irritation spicule delivery with melanin-safe brightening actives (Tranexamic Acid + Alpha Arbutin) tailored for Indian skin.'
+      },
+      {
+        id: 'protein-desi-namkeen',
+        title: 'Protein-Fortified Desi Namkeen & Makhana',
+        type: 'Format',
+        category: 'Food & Beverage',
+        geo: 'Pan-India',
+        dailyMentions: 15600,
+        velocity14d: 46,
+        activeProfile: '20g+ Lentil/Pea & Whey Crisp + Peri-Peri / Pudina / Hing Jeera',
+        packFormat: '75g–150g Resealable Pouch · ₹85–₹160',
+        humanNeed: 'Guilt-free 5 PM chai-time crunch that closes India’s daily vegetarian protein gap',
+        behaviorDetail: 'High repeat velocity in Tier-1 and Tier-2 households replacing deep-fried besan bhujia with roasted high-protein makhana and moong crisps.',
+        channels: { qcomm: 46, social: 26, search: 17, reddit: 11 },
+        dailySeries14d: [9900, 10300, 10750, 11100, 11550, 12000, 12450, 12900, 13350, 13800, 14250, 14700, 15150, 15600],
+        verbatims: [
+          'Blinkit Category Note: Top-3 fastest repeat SKU in the 4 PM–7 PM evening snacking basket.',
+          'r/indiasocial: "Finally a spicy sev/makhana snack my parents eat for taste and I eat for 22g protein."'
+        ],
+        whiteSpace: 'Offer ₹30–₹40 single-serve Q-Commerce impulse packs to capture first-time trial across Tier-2 cities.'
+      },
+      {
+        id: 'kokum-jamun-metabolic-tonics',
+        title: 'Kokum & Jamun Metabolic Sparkling Tonics',
+        type: 'Flavour/Ingredient',
+        category: 'Food & Beverage',
+        geo: 'Pan-India',
+        dailyMentions: 9450,
+        velocity14d: 51,
+        activeProfile: 'Garcinia Indica (Kokum HCA) + Jamun Seed Extract + Prebiotic Fibre',
+        packFormat: '250ml Glass / Sleek Can · ₹75–₹99',
+        humanNeed: 'Post-meal glucose spike control & cooling gut comfort using indigenous Indian botanicals',
+        behaviorDetail: 'Consumers trading imported apple cider vinegar shots for familiar coastal Kokum and Jamun metabolic sodas after heavy lunches.',
+        channels: { qcomm: 37, social: 33, search: 20, reddit: 10 },
+        dailySeries14d: [5800, 6050, 6300, 6600, 6850, 7150, 7450, 7750, 8050, 8350, 8650, 8900, 9200, 9450],
+        verbatims: [
+          'Google Trends IN: Breakout search interest for "jamun vinegar sparkling drink" and "kokum gut tonic".',
+          'Instagram Social Commerce: High checkout conversion on 6-pack lunch-combo bundles.'
+        ],
+        whiteSpace: 'Position as an Ayurvedic-backed post-meal digestive fizz for restaurant and cloud-kitchen delivery add-ons.'
+      },
+      {
+        id: 'sub500g-qcomm-trial-packs',
+        title: 'Sub-500g / 10-Day Q-Commerce Trial & Sachet Packs',
+        type: 'Format',
+        category: 'Beauty & Skincare',
+        geo: 'Tier-2 & Bharat',
+        dailyMentions: 11300,
+        velocity14d: 44,
+        activeProfile: '10ml–30ml Mini Tubes / 7-Day Regimen Pouches (Sunscreen, Serums, Protein)',
+        packFormat: 'Mini Discovery SKU · ₹99–₹199',
+        humanNeed: 'Low-risk experimentation before committing ₹800+ to full-size D2C actives',
+        behaviorDetail: 'Rapid adoption across Tier-2 cities where consumers discover actives on YouTube Shorts and immediately order ₹149 trial sizes via Instamart/Blinkit.',
+        channels: { qcomm: 52, social: 28, search: 13, reddit: 7 },
+        dailySeries14d: [7300, 7600, 7900, 8200, 8500, 8800, 9100, 9400, 9750, 10050, 10400, 10700, 11000, 11300],
+        verbatims: [
+          'Quick Commerce Telemetry: ₹149–₹199 mini serums convert at 3.4x higher cart-add rate than full 30ml bottles for new-to-brand buyers.',
+          'r/IndianSkincareAddicts: "Love that brands finally put 15g sunscreen minis on Blinkit for travel and patch testing."'
+        ],
+        whiteSpace: 'Build dedicated 10-day "Q-Commerce Discovery Kits" with QR cashback codes redeemable on the full-size SKU.'
+      },
+      {
+        id: 'rosemary-redensyl-scalp-mist',
+        title: 'Rosemary + Redensyl Water-Based Scalp Densifying Mist',
+        type: 'Format',
+        category: 'Personal Care',
+        geo: 'Pan-India',
+        dailyMentions: 13100,
+        velocity14d: 39,
+        activeProfile: '3% Redensyl + Rosemary Hydrosol + Capixyl (Zero-Oil Base)',
+        packFormat: '100ml Fine-Mist Spray Bottle · ₹449–₹649',
+        humanNeed: 'Daily hair-fall defense without sticky overnight oiling in humid Indian weather',
+        behaviorDetail: 'Shift away from heavy weekend champi oils toward leave-in, non-greasy morning scalp sprays compatible with office commutes.',
+        channels: { qcomm: 34, social: 35, search: 20, reddit: 11 },
+        dailySeries14d: [8800, 9100, 9400, 9750, 10100, 10400, 10750, 11100, 11400, 11750, 12100, 12450, 12750, 13100],
+        verbatims: [
+          'r/IndianSkincareAddicts: "Water-based rosemary spray before work doesn’t flatten fine hair or attract Mumbai dust like oil."',
+          'YouTube Shorts: Consistent daily search volume for "non greasy hair growth serum spray india".'
+        ],
+        whiteSpace: 'Hard-water chelating scalp mists specifically formulated for Bengaluru, NCR, and Pune high-TDS water.'
+      },
+      {
+        id: 'hocl-humid-climate-mist',
+        title: 'Hypochlorous Acid (HOCl) Post-Commute Face & Body Mist',
+        type: 'Flavour/Ingredient',
+        category: 'Personal Care',
+        geo: 'Metro Tier-1',
+        dailyMentions: 8200,
+        velocity14d: 54,
+        activeProfile: '0.015% Stabilized Hypochlorous Acid + Electrolyzed Water',
+        packFormat: '100ml On-the-Go Pocket Spray · ₹299–₹449',
+        humanNeed: 'Instant sweat, pollution & maskne sanitization after metro/auto commutes',
+        behaviorDetail: 'Gym-goers and two-wheeler/metro commuters adopting pocket HOCl sprays to prevent fungal acne and heat rash in 35°C+ humidity.',
+        channels: { qcomm: 31, social: 36, search: 18, reddit: 15 },
+        dailySeries14d: [4900, 5150, 5400, 5650, 5900, 6150, 6400, 6650, 6900, 7150, 7450, 7700, 7950, 8200],
+        verbatims: [
+          'r/IndianSkincareAddicts: "HOCl spray right after stepping off the Delhi Metro saved my barrier from sweat breakouts."',
+          'Social Commerce: Strong bundling alongside pocket sunscreens and blotting papers.'
+        ],
+        whiteSpace: 'Offer twin-packs (100ml gym bag + 30ml pocket mist) positioned for Indian monsoon and summer humidity.'
+      },
+      {
+        id: 'fermented-rice-kachnar-ampoules',
+        title: 'Fermented Rice Water + Kachnar Barrier Repair Ampoules',
+        type: 'Flavour/Ingredient',
+        category: 'Beauty & Skincare',
+        geo: 'Tier-2 & Bharat',
+        dailyMentions: 8950,
+        velocity14d: 37,
+        activeProfile: 'Saccharomyces Rice Filtrate + Bauhinia (Kachnar) Bark + 5 Ceramides',
+        packFormat: '7 x 2ml Mono-Dose Glass/BFS Ampoules · ₹499',
+        humanNeed: 'Bridging trusted Indian kitchen/Ayurvedic heritage with clinical barrier repair',
+        behaviorDetail: 'Tier-2 and Metro buyers gravitating toward "Indo-Ferment" skincare that feels culturally familiar yet clinically potent.',
+        channels: { qcomm: 28, social: 40, search: 22, reddit: 10 },
+        dailySeries14d: [6100, 6300, 6500, 6750, 6950, 7150, 7400, 7600, 7850, 8050, 8300, 8500, 8750, 8950],
+        verbatims: [
+          'YouTube Shorts India: "7-day glass skin ampoule challenge" driving strong Tier-2 D2C orders.',
+          'Google Trends IN: Rising co-search of "fermented rice ceramide" + "sensitive barrier repair".'
+        ],
+        whiteSpace: 'Single-dose sterile ampoules prevent preservative irritation in high-heat Indian bathroom storage.'
+      },
+      {
+        id: 'l-theanine-lions-mane-chai-rtd',
+        title: 'L-Theanine + Lion’s Mane Cognitive Chai & Cold Brew RTD',
+        type: 'Flavour/Ingredient',
+        category: 'Wellness & Supplements',
+        geo: 'Metro Tier-1',
+        dailyMentions: 7400,
+        velocity14d: 48,
+        activeProfile: '200mg L-Theanine + 500mg Lion’s Mane + Assam Kadak / Chikmagalur Brew',
+        packFormat: '200ml Tetra / Can · ₹95–₹130',
+        humanNeed: 'Jitter-free deep work focus without afternoon caffeine crash or acidity',
+        behaviorDetail: 'Tech and startup professionals replacing their third cup of sugary office chai with nootropic-infused functional brews.',
+        channels: { qcomm: 39, social: 27, search: 19, reddit: 15 },
+        dailySeries14d: [4600, 4800, 5000, 5200, 5400, 5600, 5850, 6050, 6300, 6500, 6750, 6950, 7180, 7400],
+        verbatims: [
+          'r/IndiaInvestments & startup threads: "L-theanine + filter coffee RTD gives 4 hours of calm focus without gastric acidity."',
+          'Blinkit Office-Hub Stores: Peak order window between 10:30 AM and 3:30 PM.'
+        ],
+        whiteSpace: 'Create low-sugar Cardamom & Ginger Nootropic Chai cans tailored for Indian palates.'
+      },
+      {
+        id: 'dissolvable-oral-sleep-strips',
+        title: 'Dissolvable Oral Melatonin + Magnesium Mouth Strips',
+        type: 'Format',
+        category: 'Wellness & Supplements',
+        geo: 'Pan-India',
+        dailyMentions: 6850,
+        velocity14d: 41,
+        activeProfile: '3mg Plant Melatonin + Magnesium Glycinate + Chamomile Thin Film',
+        packFormat: '30 Oral Disintegrating Strips · ₹349–₹499',
+        humanNeed: 'Pill-fatigue relief and rapid sleep onset after late-night screen exposure',
+        behaviorDetail: 'Consumers rejecting bulky supplement bottles in favor of pocket-sized sublingual strips that dissolve in 5 seconds without water.',
+        channels: { qcomm: 36, social: 34, search: 20, reddit: 10 },
+        dailySeries14d: [4500, 4680, 4850, 5020, 5200, 5380, 5560, 5740, 5920, 6100, 6280, 6460, 6650, 6850],
+        verbatims: [
+          'Zepto Night-Owl Carts: 3.1x order surge between 10 PM and 1 AM in Mumbai, NCR, and Hyderabad.',
+          'Social Commerce: High engagement on "pill-free bedside routine" reels.'
+        ],
+        whiteSpace: 'Expand thin-film strip format into iron + folate and vitamin D3+K2 for daily Indian micronutrient compliance.'
+      },
+      {
+        id: 'hing-cumin-amla-gut-shots',
+        title: 'Hing, Roasted Cumin & Amla Gut-Reset Effervescent Shots',
+        type: 'Flavour/Ingredient',
+        category: 'Wellness & Supplements',
+        geo: 'Pan-India',
+        dailyMentions: 6150,
+        velocity14d: 35,
+        activeProfile: 'Compounded Asafoetida (Hing) + Jeera + 2B CFU Bacillus Coagulans',
+        packFormat: '15 Effervescent Tablets / Sachets · ₹299',
+        humanNeed: 'Fast relief from bloating & spicy/oily food delivery heaviness',
+        behaviorDetail: 'Modernizing traditional jaljeera/hing-goli remedies into clinical-grade probiotic effervescent shots.',
+        channels: { qcomm: 40, social: 28, search: 22, reddit: 10 },
+        dailySeries14d: [4200, 4350, 4500, 4650, 4800, 4950, 5100, 5250, 5400, 5550, 5700, 5850, 6000, 6150],
+        verbatims: [
+          'Google Trends IN: Rising queries for "probiotic jaljeera effervescent" and "bloating relief drink india".',
+          'Swiggy Instamart: High co-purchase rate alongside weekend biryani and North Indian takeaway orders.'
+        ],
+        whiteSpace: 'Co-market single-serve ₹25 sachets directly inside food-delivery checkout add-ons.'
+      },
+      {
+        id: 'sal-leaf-bakuchiol-sun-serums',
+        title: 'Sal Leaf & Bakuchiol Gentle Retinol-Alternative Sun-Serums',
+        type: 'Flavour/Ingredient',
+        category: 'Beauty & Skincare',
+        geo: 'Tier-2 & Bharat',
+        dailyMentions: 5400,
+        velocity14d: 33,
+        activeProfile: '1% Bakuchiol + Shorea Robusta (Sal) Extract + SPF 50 PA++++',
+        packFormat: '50ml Dewy Serum-Sunscreen · ₹549–₹749',
+        humanNeed: 'Daytime anti-aging & pigmentation care without UV photosensitivity or white cast',
+        behaviorDetail: 'Indian consumers avoiding harsh prescription retinoids due to intense UV index, preferring daytime Bakuchiol + SPF hybrids.',
+        channels: { qcomm: 26, social: 39, search: 23, reddit: 12 },
+        dailySeries14d: [3800, 3920, 4040, 4160, 4280, 4400, 4520, 4640, 4760, 4880, 5010, 5140, 5270, 5400],
+        verbatims: [
+          'r/IndianSkincareAddicts: "Bakuchiol + invisible fluid SPF cut my morning routine from 4 steps to 2 with zero white cast on NC42 skin."',
+          'Social Commerce: High conversion among 28–42 working women.'
+        ],
+        whiteSpace: 'Formulate sweat-resistant, zero-white-cast tinted mineral + Bakuchiol hybrids across 4 Indian skin undertones.'
+      }
+    ];
+
+    // Application State
+    const state = {
+      signals: [...EMBEDDED_INDIA_SIGNALS],
+      viewMode: 'all',          // 'all' | 'Format' | 'Flavour/Ingredient'
+      category: 'all',
+      source: 'all',            // 'all' | 'qcomm' | 'social' | 'search' | 'reddit'
+      geo: 'all',
+      windowDays: 14,           // 7 | 14 | 30
+      search: '',
+      chartMode: 'channels',    // 'channels' | 'aggregate'
+      chartSignalId: 'composite',
+      selectedSignalId: null
+    };
+
+    let mainChartInstance = null;
+    let drawerChartInstance = null;
+
+    // Show non-blocking toast notification
+    function showToast(msg) {
+      const banner = document.getElementById('toastBanner');
+      const messageEl = document.getElementById('toastMessage');
+      messageEl.textContent = msg;
+      banner.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        banner.classList.add('hidden');
+      }, 3600);
+    }
+
+    // Attempt auto-sync with ./data/daily_trends.json when hosted on GitHub Pages / static web server
+    async function attemptExternalDailySync() {
+      try {
+        const res = await fetch('./data/daily_trends.json', { cache: 'no-store' });
+        if (!res.ok) return;
+        const payload = await res.json();
+        const incoming = Array.isArray(payload) ? payload : (payload.signals || []);
+        if (incoming.length > 0) {
+          state.signals = incoming;
+          const pill = document.getElementById('syncStatusPill');
+          const dot = document.getElementById('syncStatusDot');
+          const txt = document.getElementById('syncStatusText');
+          pill.className = 'inline-flex items-center gap-1.5 rounded-full bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-800';
+          dot.className = 'h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse';
+          txt.textContent = 'LIVE FEED · SYNCED DAILY';
+          if (payload.lastUpdated) {
+            document.getElementById('lastUpdatedLabel').textContent = `Dataset Date: ${payload.lastUpdated}`;
+          }
+          renderAll();
+          showToast('Synced live daily signals from ./data/daily_trends.json');
+        }
+      } catch (err) {
+        // Fallback silently to embedded dataset when opened locally without ./data/daily_trends.json
+      }
+    }
+
+    // Generate date labels for N days ending today (Dec 6, 2026)
+    function getDateLabels(days) {
+      const labels = [];
+      const base = new Date('2026-12-06T00:00:00');
+      for (let i = days - 1; i >= 0; i--) {
+        const d = new Date(base);
+        d.setDate(base.getDate() - i);
+        labels.push(d.toLocaleDateString('en-IN', { month: 'short', day: 'numeric' }));
+      }
+      return labels;
+    }
+
+    // Expand 14-day series to 7D, 14D, or 30D cleanly
+    function getSeriesForWindow(signal, days) {
+      const base14 = signal.dailySeries14d || Array(14).fill(signal.dailyMentions);
+      if (days === 14) return base14;
+      if (days === 7) return base14.slice(-7);
+      // Extrapolate 16 earlier days smoothly for 30D view
+      const firstVal = base14[0];
+      const prefix = [];
+      for (let i = 16; i > 0; i--) {
+        const factor = Math.max(0.45, 1 - i * 0.024);
+        prefix.push(Math.round(firstVal * factor));
+      }
+      return [...prefix, ...base14];
+    }
+
+    // Filter signals based on active controls
+    function getFilteredSignals() {
+      return state.signals.filter((item) => {
+        if (state.viewMode !== 'all' && item.type !== state.viewMode) return false;
+        if (state.category !== 'all' && item.category !== state.category) return false;
+        if (state.geo !== 'all' && item.geo !== state.geo) return false;
+        if (state.source !== 'all') {
+          const share = (item.channels && item.channels[state.source]) || 0;
+          if (share < 15) return false;
+        }
+        if (state.search.trim() !== '') {
+          const q = state.search.toLowerCase();
+          const haystack = `${item.title} ${item.activeProfile} ${item.humanNeed} ${item.category} ${item.type}`.toLowerCase();
+          if (!haystack.includes(q)) return false;
+        }
+        return true;
+      });
+    }
+
+    // Update top counts & KPI strip
+    function updateKPIs(filtered) {
+      document.getElementById('countAll').textContent = state.signals.length;
+      document.getElementById('countFormat').textContent = state.signals.filter(s => s.type === 'Format').length;
+      document.getElementById('countFlavour').textContent = state.signals.filter(s => s.type === 'Flavour/Ingredient').length;
+
+      const sourceMultiplier = (item) => {
+        if (state.source === 'all') return 1;
+        return ((item.channels && item.channels[state.source]) || 25) / 100;
+      };
+
+      const totalDaily = filtered.reduce((acc, s) => acc + Math.round(s.dailyMentions * sourceMultiplier(s)), 0);
+      const avgVel = filtered.length
+        ? (filtered.reduce((acc, s) => acc + s.velocity14d, 0) / filtered.length).toFixed(1)
+        : '0.0';
+
+      const windowScale = state.windowDays === 7 ? 0.55 : state.windowDays === 30 ? 1.85 : 1;
+      const scaledVel = (parseFloat(avgVel) * windowScale).toFixed(1);
+
+      document.getElementById('kpiTotalMentions').textContent = totalDaily.toLocaleString('en-IN');
+      document.getElementById('kpiVelocityBadge').textContent = `+${scaledVel}% (${state.windowDays}D)`;
+      document.getElementById('kpiMentionsSub').textContent = `Across ${filtered.length} matching India consumer signal${filtered.length === 1 ? '' : 's'}`;
+
+      if (filtered.length > 0) {
+        const fastest = [...filtered].sort((a, b) => b.velocity14d - a.velocity14d)[0];
+        document.getElementById('kpiFastestName').textContent = fastest.title;
+        document.getElementById('kpiFastestSurge').textContent = `+${fastest.velocity14d}%`;
+        document.getElementById('kpiFastestType').textContent = `${fastest.type} · ${fastest.category}`;
+      } else {
+        document.getElementById('kpiFastestName').textContent = 'No matching signal';
+        document.getElementById('kpiFastestSurge').textContent = '0%';
+        document.getElementById('kpiFastestType').textContent = 'Adjust filters above';
+      }
+    }
+
+    // Update Dropdown Options for Chart
+    function syncChartDropdown(filtered) {
+      const select = document.getElementById('chartSignalSelector');
+      const prevVal = state.chartSignalId;
+      select.innerHTML = '<option value="composite">Plot: All Filtered Signals (Composite)</option>';
+      filtered.forEach((sig) => {
+        const opt = document.createElement('option');
+        opt.value = sig.id;
+        opt.textContent = `Signal: ${sig.title}`;
+        select.appendChild(opt);
+      });
+      if (filtered.some(s => s.id === prevVal)) {
+        select.value = prevVal;
+      } else {
+        state.chartSignalId = 'composite';
+        select.value = 'composite';
+      }
+    }
+
+    // Render Main Trajectory Chart
+    function renderMainChart(filtered) {
+      const ctx = document.getElementById('frequencyChart').getContext('2d');
+      const labels = getDateLabels(state.windowDays);
+      const targetSignals = state.chartSignalId === 'composite'
+        ? filtered
+        : filtered.filter(s => s.id === state.chartSignalId);
+
+      const aggSeries = Array(state.windowDays).fill(0);
+      const qcommSeries = Array(state.windowDays).fill(0);
+      const socialSeries = Array(state.windowDays).fill(0);
+      const searchSeries = Array(state.windowDays).fill(0);
+      const redditSeries = Array(state.windowDays).fill(0);
+
+      targetSignals.forEach((sig) => {
+        const series = getSeriesForWindow(sig, state.windowDays);
+        const ch = sig.channels || { qcomm: 35, social: 30, search: 20, reddit: 15 };
+        series.forEach((val, idx) => {
+          aggSeries[idx] += val;
+          qcommSeries[idx] += Math.round(val * (ch.qcomm / 100));
+          socialSeries[idx] += Math.round(val * (ch.social / 100));
+          searchSeries[idx] += Math.round(val * (ch.search / 100));
+          redditSeries[idx] += Math.round(val * (ch.reddit / 100));
+        });
+      });
+
+      if (mainChartInstance) {
+        mainChartInstance.destroy();
+      }
+
+      const datasets = state.chartMode === 'aggregate'
+        ? [{
+            label: 'Total Daily Signal Mentions',
+            data: aggSeries,
+            borderColor: '#4f46e5',
+            backgroundColor: 'rgba(79, 70, 229, 0.12)',
+            borderWidth: 2.5,
+            fill: true,
+            tension: 0.35,
+            pointRadius: 3
+          }]
+        : [
+            {
+              label: 'Quick Commerce (Blinkit/Zepto)',
+              data: qcommSeries,
+              borderColor: '#10b981',
+              backgroundColor: 'rgba(16, 185, 129, 0.1)',
+              borderWidth: 2.2,
+              tension: 0.35,
+              pointRadius: 2.5
+            },
+            {
+              label: 'Social Commerce (IG/YT Shorts)',
+              data: socialSeries,
+              borderColor: '#6366f1',
+              backgroundColor: 'rgba(99, 102, 241, 0.1)',
+              borderWidth: 2.2,
+              tension: 0.35,
+              pointRadius: 2.5
+            },
+            {
+              label: 'Google Trends India',
+              data: searchSeries,
+              borderColor: '#f59e0b',
+              backgroundColor: 'rgba(245, 158, 11, 0.1)',
+              borderWidth: 2.2,
+              tension: 0.35,
+              pointRadius: 2.5
+            },
+            {
+              label: 'Reddit India',
+              data: redditSeries,
+              borderColor: '#f43f5e',
+              backgroundColor: 'rgba(244, 63, 94, 0.1)',
+              borderWidth: 2.2,
+              tension: 0.35,
+              pointRadius: 2.5
+            }
+          ];
+
+      mainChartInstance = new Chart(ctx, {
+        type: 'line',
+        data: { labels, datasets },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: 'index', intersect: false },
+          plugins: {
+            legend: {
+              position: 'top',
+              labels: {
+                usePointStyle: true,
+                boxWidth: 8,
+                font: { family: 'Inter', size: 11, weight: '600' }
+              }
+            },
+            tooltip: {
+              backgroundColor: '#0f172a',
+              titleFont: { family: 'Inter', size: 12 },
+              bodyFont: { family: 'JetBrains Mono', size: 11 },
+              padding: 10,
+              cornerRadius: 10
+            }
+          },
+          scales: {
+            x: {
+              grid: { display: false },
+              ticks: { font: { family: 'JetBrains Mono', size: 10 }, color: '#64748b' }
+            },
+            y: {
+              beginAtZero: true,
+              grid: { color: '#f1f5f9' },
+              ticks: {
+                font: { family: 'JetBrains Mono', size: 10 },
+                color: '#64748b',
+                callback: (v) => v >= 1000 ? `${(v / 1000).toFixed(1)}k` : v
+              }
+            }
+          }
+        }
+      });
+    }
+
+    // Render Cards Grid
+    function renderSignalsGrid(filtered) {
+      const grid = document.getElementById('signalsGrid');
+      document.getElementById('matrixResultsLabel').textContent = `Showing ${filtered.length} signal${filtered.length === 1 ? '' : 's'}`;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full bg-white rounded-2xl border border-slate-200 p-10 text-center space-y-2">
+            <p class="text-sm font-bold text-slate-800">No signals match your current filters</p>
+            <p class="text-xs text-slate-500">Try clearing the search box or switching Category / Geography back to Pan-India.</p>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filtered.map((sig) => {
+        const typeBadgeClass = sig.type === 'Format'
+          ? 'bg-sky-50 text-sky-700 border-sky-200'
+          : 'bg-amber-50 text-amber-800 border-amber-200';
+        const ch = sig.channels || { qcomm: 35, social: 30, search: 20, reddit: 15 };
+
+        return `
+          <article data-signal-id="${sig.id}" class="signal-card group bg-white rounded-2xl border border-slate-200 hover:border-indigo-400 p-5 shadow-xs hover:shadow-md transition cursor-pointer flex flex-col justify-between gap-4">
+            <div class="space-y-3">
+              <!-- Badges Row -->
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="rounded-md border px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide ${typeBadgeClass}">${sig.type}</span>
+                  <span class="rounded-md bg-slate-100 text-slate-700 px-2 py-0.5 text-[10px] font-semibold">${sig.category}</span>
+                </div>
+                <span class="font-mono-num text-xs font-extrabold text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-lg px-2 py-0.5">
+                  +${sig.velocity14d}%
+                </span>
+              </div>
+
+              <!-- Title & Active Profile -->
+              <div>
+                <h3 class="text-base font-bold text-slate-900 group-hover:text-indigo-700 transition leading-snug">${sig.title}</h3>
+                <p class="mt-1 text-xs font-medium text-indigo-700 bg-indigo-50/60 rounded-lg px-2.5 py-1.5 border border-indigo-100">
+                  ${sig.activeProfile}
+                </p>
+              </div>
+
+              <!-- Evolving Human Need -->
+              <div class="space-y-1">
+                <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Evolving Human Need</div>
+                <p class="text-xs text-slate-700 font-medium leading-relaxed">${sig.humanNeed}</p>
+              </div>
+            </div>
+
+            <!-- Footer Metrics & Channel Mix Bar -->
+            <div class="pt-3 border-t border-slate-100 space-y-2.5">
+              <div class="flex items-center justify-between text-xs">
+                <div>
+                  <span class="font-mono-num font-extrabold text-slate-900">${sig.dailyMentions.toLocaleString('en-IN')}</span>
+                  <span class="text-slate-500 text-[11px]">/day · ${sig.geo}</span>
+                </div>
+                <span class="text-xs font-semibold text-indigo-600 group-hover:translate-x-0.5 transition inline-flex items-center gap-1">
+                  Inspect
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
+                  </svg>
+                </span>
+              </div>
+
+              <!-- Channel Split Stacked Bar -->
+              <div>
+                <div class="h-1.5 w-full rounded-full bg-slate-100 overflow-hidden flex">
+                  <div style="width:${ch.qcomm}%" class="bg-emerald-500" title="Q-Commerce ${ch.qcomm}%"></div>
+                  <div style="width:${ch.social}%" class="bg-indigo-500" title="Social ${ch.social}%"></div>
+                  <div style="width:${ch.search}%" class="bg-amber-400" title="Search ${ch.search}%"></div>
+                  <div style="width:${ch.reddit}%" class="bg-rose-500" title="Reddit ${ch.reddit}%"></div>
+                </div>
+                <div class="mt-1 flex justify-between text-[10px] font-mono-num text-slate-400">
+                  <span>QC ${ch.qcomm}%</span>
+                  <span>Soc ${ch.social}%</span>
+                  <span>Search ${ch.search}%</span>
+                  <span>Reddit ${ch.reddit}%</span>
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      document.querySelectorAll('.signal-card').forEach((card) => {
+        card.addEventListener('click', () => {
+          openInspectorDrawer(card.dataset.signalId);
+        });
+      });
+    }
+
+    // Open Slide-Over Deep-Dive Inspector
+    function openInspectorDrawer(signalId) {
+      const sig = state.signals.find(s => s.id === signalId);
+      if (!sig) return;
+      state.selectedSignalId = signalId;
+
+      document.getElementById('drawerCategoryBadge').textContent = sig.category;
+      document.getElementById('drawerTypeBadge').textContent = sig.type;
+      document.getElementById('drawerGeoBadge').textContent = sig.geo;
+      document.getElementById('drawerTitle').textContent = sig.title;
+      document.getElementById('drawerDailyFreq').textContent = sig.dailyMentions.toLocaleString('en-IN');
+      document.getElementById('drawerVelocity').textContent = `+${sig.velocity14d}%`;
+      document.getElementById('drawerPriceBand').textContent = sig.packFormat.split('·')[1]?.trim() || '₹149–₹499';
+      document.getElementById('drawerActiveProfile').textContent = sig.activeProfile;
+      document.getElementById('drawerPackFormat').textContent = `Format & Pack Architecture: ${sig.packFormat}`;
+      document.getElementById('drawerHumanNeed').textContent = sig.humanNeed;
+      document.getElementById('drawerBehaviorDetail').textContent = sig.behaviorDetail;
+      document.getElementById('drawerWhiteSpace').textContent = sig.whiteSpace;
+
+      const ch = sig.channels || { qcomm: 35, social: 30, search: 20, reddit: 15 };
+      const channelRows = [
+        { label: 'Quick Commerce (Blinkit / Zepto / Instamart)', pct: ch.qcomm, color: 'bg-emerald-500' },
+        { label: 'Social Commerce (Instagram Reels / YT Shorts)', pct: ch.social, color: 'bg-indigo-500' },
+        { label: 'Google Trends India', pct: ch.search, color: 'bg-amber-400' },
+        { label: 'Reddit India Communities', pct: ch.reddit, color: 'bg-rose-500' }
+      ];
+
+      document.getElementById('drawerChannelBars').innerHTML = channelRows.map(row => `
+        <div class="space-y-1">
+          <div class="flex justify-between text-xs">
+            <span class="font-medium text-slate-700">${row.label}</span>
+            <span class="font-mono-num font-bold text-slate-900">${row.pct}%</span>
+          </div>
+          <div class="h-2 w-full rounded-full bg-slate-100 overflow-hidden">
+            <div style="width:${row.pct}%" class="h-full ${row.color} rounded-full"></div>
+          </div>
+        </div>
+      `).join('');
+
+      document.getElementById('drawerVerbatims').innerHTML = (sig.verbatims || []).map(v => `
+        <div class="rounded-xl bg-slate-50 border border-slate-200 p-3 text-xs text-slate-700 leading-relaxed">
+          ${v}
+        </div>
+      `).join('');
+
+      // Render 14-day sparkline
+      const sparkCtx = document.getElementById('drawerSparklineChart').getContext('2d');
+      if (drawerChartInstance) drawerChartInstance.destroy();
+      drawerChartInstance = new Chart(sparkCtx, {
+        type: 'line',
+        data: {
+          labels: getDateLabels(14),
+          datasets: [{
+            label: 'Daily Mentions',
+            data: getSeriesForWindow(sig, 14),
+            borderColor: '#4f46e5',
+            backgroundColor: 'rgba(79, 70, 229, 0.14)',
+            borderWidth: 2,
+            fill: true,
+            tension: 0.35,
+            pointRadius: 2.5
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: {
+            x: { grid: { display: false }, ticks: { font: { family: 'JetBrains Mono', size: 9 } } },
+            y: { grid: { color: '#f1f5f9' }, ticks: { font: { family: 'JetBrains Mono', size: 9 } } }
+          }
+        }
+      });
+
+      document.getElementById('drawerBackdrop').classList.remove('hidden');
+      document.getElementById('inspectorDrawer').classList.remove('translate-x-full');
+    }
+
+    function closeInspectorDrawer() {
+      document.getElementById('drawerBackdrop').classList.add('hidden');
+      document.getElementById('inspectorDrawer').classList.add('translate-x-full');
+    }
+
+    // Download starter JSON schema for ./data/daily_trends.json
+    function downloadJsonSchema() {
+      const payload = {
+        lastUpdated: new Date().toISOString().split('T')[0],
+        source: 'India Consumer Signal Radar v2.0',
+        signals: state.signals
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'daily_trends.json';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Downloaded daily_trends.json schema file.');
+    }
+
+    // Parse CSV or JSON ingestion payload
+    function handleIngestData(rawText) {
+      const trimmed = rawText.trim();
+      if (!trimmed) {
+        showToast('Please paste JSON/CSV rows or select a file first.');
+        return;
+      }
+      try {
+        let parsedList = [];
+        if (trimmed.startsWith('[') || trimmed.startsWith('{')) {
+          const obj = JSON.parse(trimmed);
+          parsedList = Array.isArray(obj) ? obj : (obj.signals || [obj]);
+        } else {
+          // Simple CSV parser: title,type,category,geo,dailyMentions,velocity14d,activeProfile,humanNeed
+          const lines = trimmed.split(/\r?\n/).filter(Boolean);
+          const headers = lines[0].split(',').map(h => h.trim());
+          parsedList = lines.slice(1).map((line, idx) => {
+            const cols = line.split(',').map(c => c.trim());
+            const row = {};
+            headers.forEach((h, i) => { row[h] = cols[i]; });
+            const mentions = Number(row.dailyMentions) || 5000;
+            return {
+              id: row.id || `csv-signal-${Date.now()}-${idx}`,
+              title: row.title || `Ingested Signal #${idx + 1}`,
+              type: row.type || 'Flavour/Ingredient',
+              category: row.category || 'Food & Beverage',
+              geo: row.geo || 'Pan-India',
+              dailyMentions: mentions,
+              velocity14d: Number(row.velocity14d) || 35,
+              activeProfile: row.activeProfile || 'Emerging Indian Consumer Active',
+              packFormat: row.packFormat || 'Q-Commerce Discovery Pack · ₹199',
+              humanNeed: row.humanNeed || 'Daily functional convenience',
+              behaviorDetail: row.behaviorDetail || 'Ingested via daily CSV pipeline.',
+              channels: { qcomm: 35, social: 30, search: 20, reddit: 15 },
+              dailySeries14d: Array.from({ length: 14 }, (_, d) => Math.round(mentions * (0.65 + d * 0.027))),
+              verbatims: ['Ingested via daily telemetry feed.'],
+              whiteSpace: 'Validate Q-Commerce trial velocity across Tier-1 dark stores.'
+            };
+          });
+        }
+
+        if (!parsedList.length) {
+          showToast('No valid signal rows detected.');
+          return;
+        }
+
+        state.signals = [...parsedList, ...state.signals];
+        document.getElementById('ingestModal').classList.add('hidden');
+        document.getElementById('ingestTextarea').value = '';
+        renderAll();
+        showToast(`Added ${parsedList.length} signal(s) to the live dashboard.`);
+      } catch (e) {
+        showToast('Invalid JSON/CSV format. Please check syntax.');
+      }
+    }
+
+    // Master Render Function
+    function renderAll() {
+      const filtered = getFilteredSignals();
+      updateKPIs(filtered);
+      syncChartDropdown(filtered);
+      renderMainChart(filtered);
+      renderSignalsGrid(filtered);
+    }
+
+    // Wire Up Event Listeners on Load
+    document.addEventListener('DOMContentLoaded', () => {
+      // View Mode Switcher
+      document.querySelectorAll('.view-mode-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.viewMode = btn.dataset.viewMode;
+          document.querySelectorAll('.view-mode-btn').forEach(b => {
+            b.className = 'view-mode-btn rounded-lg px-3 py-1.5 text-xs font-semibold text-slate-600 hover:text-slate-900 transition';
+          });
+          btn.className = 'view-mode-btn rounded-lg px-3 py-1.5 text-xs font-semibold bg-white text-indigo-700 shadow-xs transition';
+          renderAll();
+        });
+      });
+
+      // Time Window Buttons
+      document.querySelectorAll('.window-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.windowDays = Number(btn.dataset.window);
+          document.querySelectorAll('.window-btn').forEach(b => {
+            b.className = 'window-btn rounded-lg px-2.5 py-1 text-xs font-mono-num font-semibold text-slate-600 hover:text-slate-900 transition';
+          });
+          btn.className = 'window-btn rounded-lg px-2.5 py-1 text-xs font-mono-num font-semibold bg-white text-indigo-700 shadow-xs transition';
+          renderAll();
+        });
+      });
+
+      // Chart Mode Buttons
+      document.querySelectorAll('.chart-mode-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.chartMode = btn.dataset.chartMode;
+          document.querySelectorAll('.chart-mode-btn').forEach(b => {
+            b.className = 'chart-mode-btn rounded-lg px-2.5 py-1 text-xs font-semibold text-slate-600 hover:text-slate-900 transition';
+          });
+          btn.className = 'chart-mode-btn rounded-lg px-2.5 py-1 text-xs font-semibold bg-white text-indigo-700 shadow-xs transition';
+          renderMainChart(getFilteredSignals());
+        });
+      });
+
+      // Dropdowns & Search
+      document.getElementById('categoryFilter').addEventListener('change', (e) => {
+        state.category = e.target.value;
+        renderAll();
+      });
+      document.getElementById('sourceFilter').addEventListener('change', (e) => {
+        state.source = e.target.value;
+        renderAll();
+      });
+      document.getElementById('geoFilter').addEventListener('change', (e) => {
+        state.geo = e.target.value;
+        renderAll();
+      });
+      document.getElementById('searchInput').addEventListener('input', (e) => {
+        state.search = e.target.value;
+        renderAll();
+      });
+      document.getElementById('chartSignalSelector').addEventListener('change', (e) => {
+        state.chartSignalId = e.target.value;
+        renderMainChart(getFilteredSignals());
+      });
+
+      // Drawer Controls
+      document.getElementById('closeDrawerBtn').addEventListener('click', closeInspectorDrawer);
+      document.getElementById('drawerBackdrop').addEventListener('click', closeInspectorDrawer);
+
+      // Schema Download & Modal Controls
+      document.getElementById('downloadSchemaBtn').addEventListener('click', downloadJsonSchema);
+      document.getElementById('openIngestModalBtn').addEventListener('click', () => {
+        document.getElementById('ingestModal').classList.remove('hidden');
+      });
+      document.getElementById('closeIngestModalBtn').addEventListener('click', () => {
+        document.getElementById('ingestModal').classList.add('hidden');
+      });
+      document.getElementById('cancelIngestBtn').addEventListener('click', () => {
+        document.getElementById('ingestModal').classList.add('hidden');
+      });
+      document.getElementById('applyIngestBtn').addEventListener('click', () => {
+        handleIngestData(document.getElementById('ingestTextarea').value);
+      });
+      document.getElementById('ingestFileInput').addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          document.getElementById('ingestTextarea').value = ev.target.result;
+        };
+        reader.readAsText(file);
+      });
+
+      // Initial render & background check for ./data/daily_trends.json
+      renderAll();
+      attemptExternalDailySync();
+    });
+  </script>
+</body>
+</html>
