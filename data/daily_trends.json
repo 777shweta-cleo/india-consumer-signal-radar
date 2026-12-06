@@ -1,0 +1,486 @@
+{
+  "lastUpdated": "2026-12-06",
+  "source": "India Consumer Signal Radar v2.0",
+  "signals": [
+    {
+      "id": "sparkling-protein-water",
+      "title": "Sparkling Protein & Prebiotic Water",
+      "type": "Flavour/Ingredient",
+      "category": "Food & Beverage",
+      "geo": "Metro Tier-1",
+      "dailyMentions": 12850,
+      "velocity14d": 58,
+      "activeProfile": "Clear Whey Isolate (15g) + Chicory Inulin + Alphonso / Kala Khatta",
+      "packFormat": "330ml Chilled Can · ₹110–₹140 per unit",
+      "humanNeed": "Light, refreshing protein intake without heavy milky shakes",
+      "behaviorDetail": "Urban gym-goers and office workers ordering chilled clear protein cans on Blinkit/Zepto at 4 PM instead of sugary iced teas or heavy whey shakes.",
+      "channels": {
+        "qcomm": 41,
+        "social": 29,
+        "search": 18,
+        "reddit": 12
+      },
+      "dailySeries14d": [
+        7400,
+        7750,
+        8100,
+        8450,
+        8900,
+        9200,
+        9650,
+        10100,
+        10450,
+        10900,
+        11350,
+        11800,
+        12300,
+        12850
+      ],
+      "verbatims": [
+        "r/Fitness_India: \"Clear whey sparkling water in Kala Khatta flavour is a cheat code for hitting 130g protein in Indian summer.\"",
+        "Zepto Search Spike: +190% WoW queries for \"clear protein drink\" across Bengaluru & Gurgaon."
+      ],
+      "whiteSpace": "Introduce nostalgic Indian fruit profiles (Jamun, Kokum, Gondhoraj) with 15g clear protein and zero milky aftertaste."
+    },
+    {
+      "id": "spicule-microneedling-serums",
+      "title": "Spicule (Hydrolyzed Sponge) Bio-Microneedling Serums",
+      "type": "Format",
+      "category": "Beauty & Skincare",
+      "geo": "Metro Tier-1",
+      "dailyMentions": 14200,
+      "velocity14d": 68,
+      "activeProfile": "100–300ppm Hydrolyzed Freshwater Sponge Spicules + Cica + Niacinamide",
+      "packFormat": "30ml Airless Pump · ₹699–₹999",
+      "humanNeed": "At-home clinical acne-scar & pore resurfacing without dermatologist clinic visits",
+      "behaviorDetail": "K-beauty spillover validated on r/IndianSkincareAddicts; consumers seeking tingling \"liquid microneedle\" formats that boost active absorption overnight.",
+      "channels": {
+        "qcomm": 22,
+        "social": 42,
+        "search": 21,
+        "reddit": 15
+      },
+      "dailySeries14d": [
+        7600,
+        8000,
+        8450,
+        8950,
+        9400,
+        9900,
+        10450,
+        11000,
+        11500,
+        12050,
+        12600,
+        13150,
+        13650,
+        14200
+      ],
+      "verbatims": [
+        "r/IndianSkincareAddicts: \"Started 100-shot spicule booster twice a week—post-acne PIH faded twice as fast as plain niacinamide.\"",
+        "Instagram Reels: 4.2M+ views on \"tingly liquid microneedling test\" by Indian derm-influencers."
+      ],
+      "whiteSpace": "Pair low-irritation spicule delivery with melanin-safe brightening actives (Tranexamic Acid + Alpha Arbutin) tailored for Indian skin."
+    },
+    {
+      "id": "protein-desi-namkeen",
+      "title": "Protein-Fortified Desi Namkeen & Makhana",
+      "type": "Format",
+      "category": "Food & Beverage",
+      "geo": "Pan-India",
+      "dailyMentions": 15600,
+      "velocity14d": 46,
+      "activeProfile": "20g+ Lentil/Pea & Whey Crisp + Peri-Peri / Pudina / Hing Jeera",
+      "packFormat": "75g–150g Resealable Pouch · ₹85–₹160",
+      "humanNeed": "Guilt-free 5 PM chai-time crunch that closes India’s daily vegetarian protein gap",
+      "behaviorDetail": "High repeat velocity in Tier-1 and Tier-2 households replacing deep-fried besan bhujia with roasted high-protein makhana and moong crisps.",
+      "channels": {
+        "qcomm": 46,
+        "social": 26,
+        "search": 17,
+        "reddit": 11
+      },
+      "dailySeries14d": [
+        9900,
+        10300,
+        10750,
+        11100,
+        11550,
+        12000,
+        12450,
+        12900,
+        13350,
+        13800,
+        14250,
+        14700,
+        15150,
+        15600
+      ],
+      "verbatims": [
+        "Blinkit Category Note: Top-3 fastest repeat SKU in the 4 PM–7 PM evening snacking basket.",
+        "r/indiasocial: \"Finally a spicy sev/makhana snack my parents eat for taste and I eat for 22g protein.\""
+      ],
+      "whiteSpace": "Offer ₹30–₹40 single-serve Q-Commerce impulse packs to capture first-time trial across Tier-2 cities."
+    },
+    {
+      "id": "kokum-jamun-metabolic-tonics",
+      "title": "Kokum & Jamun Metabolic Sparkling Tonics",
+      "type": "Flavour/Ingredient",
+      "category": "Food & Beverage",
+      "geo": "Pan-India",
+      "dailyMentions": 9450,
+      "velocity14d": 51,
+      "activeProfile": "Garcinia Indica (Kokum HCA) + Jamun Seed Extract + Prebiotic Fibre",
+      "packFormat": "250ml Glass / Sleek Can · ₹75–₹99",
+      "humanNeed": "Post-meal glucose spike control & cooling gut comfort using indigenous Indian botanicals",
+      "behaviorDetail": "Consumers trading imported apple cider vinegar shots for familiar coastal Kokum and Jamun metabolic sodas after heavy lunches.",
+      "channels": {
+        "qcomm": 37,
+        "social": 33,
+        "search": 20,
+        "reddit": 10
+      },
+      "dailySeries14d": [
+        5800,
+        6050,
+        6300,
+        6600,
+        6850,
+        7150,
+        7450,
+        7750,
+        8050,
+        8350,
+        8650,
+        8900,
+        9200,
+        9450
+      ],
+      "verbatims": [
+        "Google Trends IN: Breakout search interest for \"jamun vinegar sparkling drink\" and \"kokum gut tonic\".",
+        "Instagram Social Commerce: High checkout conversion on 6-pack lunch-combo bundles."
+      ],
+      "whiteSpace": "Position as an Ayurvedic-backed post-meal digestive fizz for restaurant and cloud-kitchen delivery add-ons."
+    },
+    {
+      "id": "sub500g-qcomm-trial-packs",
+      "title": "Sub-500g / 10-Day Q-Commerce Trial & Sachet Packs",
+      "type": "Format",
+      "category": "Beauty & Skincare",
+      "geo": "Tier-2 & Bharat",
+      "dailyMentions": 11300,
+      "velocity14d": 44,
+      "activeProfile": "10ml–30ml Mini Tubes / 7-Day Regimen Pouches (Sunscreen, Serums, Protein)",
+      "packFormat": "Mini Discovery SKU · ₹99–₹199",
+      "humanNeed": "Low-risk experimentation before committing ₹800+ to full-size D2C actives",
+      "behaviorDetail": "Rapid adoption across Tier-2 cities where consumers discover actives on YouTube Shorts and immediately order ₹149 trial sizes via Instamart/Blinkit.",
+      "channels": {
+        "qcomm": 52,
+        "social": 28,
+        "search": 13,
+        "reddit": 7
+      },
+      "dailySeries14d": [
+        7300,
+        7600,
+        7900,
+        8200,
+        8500,
+        8800,
+        9100,
+        9400,
+        9750,
+        10050,
+        10400,
+        10700,
+        11000,
+        11300
+      ],
+      "verbatims": [
+        "Quick Commerce Telemetry: ₹149–₹199 mini serums convert at 3.4x higher cart-add rate than full 30ml bottles for new-to-brand buyers.",
+        "r/IndianSkincareAddicts: \"Love that brands finally put 15g sunscreen minis on Blinkit for travel and patch testing.\""
+      ],
+      "whiteSpace": "Build dedicated 10-day \"Q-Commerce Discovery Kits\" with QR cashback codes redeemable on the full-size SKU."
+    },
+    {
+      "id": "rosemary-redensyl-scalp-mist",
+      "title": "Rosemary + Redensyl Water-Based Scalp Densifying Mist",
+      "type": "Format",
+      "category": "Personal Care",
+      "geo": "Pan-India",
+      "dailyMentions": 13100,
+      "velocity14d": 39,
+      "activeProfile": "3% Redensyl + Rosemary Hydrosol + Capixyl (Zero-Oil Base)",
+      "packFormat": "100ml Fine-Mist Spray Bottle · ₹449–₹649",
+      "humanNeed": "Daily hair-fall defense without sticky overnight oiling in humid Indian weather",
+      "behaviorDetail": "Shift away from heavy weekend champi oils toward leave-in, non-greasy morning scalp sprays compatible with office commutes.",
+      "channels": {
+        "qcomm": 34,
+        "social": 35,
+        "search": 20,
+        "reddit": 11
+      },
+      "dailySeries14d": [
+        8800,
+        9100,
+        9400,
+        9750,
+        10100,
+        10400,
+        10750,
+        11100,
+        11400,
+        11750,
+        12100,
+        12450,
+        12750,
+        13100
+      ],
+      "verbatims": [
+        "r/IndianSkincareAddicts: \"Water-based rosemary spray before work doesn’t flatten fine hair or attract Mumbai dust like oil.\"",
+        "YouTube Shorts: Consistent daily search volume for \"non greasy hair growth serum spray india\"."
+      ],
+      "whiteSpace": "Hard-water chelating scalp mists specifically formulated for Bengaluru, NCR, and Pune high-TDS water."
+    },
+    {
+      "id": "hocl-humid-climate-mist",
+      "title": "Hypochlorous Acid (HOCl) Post-Commute Face & Body Mist",
+      "type": "Flavour/Ingredient",
+      "category": "Personal Care",
+      "geo": "Metro Tier-1",
+      "dailyMentions": 8200,
+      "velocity14d": 54,
+      "activeProfile": "0.015% Stabilized Hypochlorous Acid + Electrolyzed Water",
+      "packFormat": "100ml On-the-Go Pocket Spray · ₹299–₹449",
+      "humanNeed": "Instant sweat, pollution & maskne sanitization after metro/auto commutes",
+      "behaviorDetail": "Gym-goers and two-wheeler/metro commuters adopting pocket HOCl sprays to prevent fungal acne and heat rash in 35°C+ humidity.",
+      "channels": {
+        "qcomm": 31,
+        "social": 36,
+        "search": 18,
+        "reddit": 15
+      },
+      "dailySeries14d": [
+        4900,
+        5150,
+        5400,
+        5650,
+        5900,
+        6150,
+        6400,
+        6650,
+        6900,
+        7150,
+        7450,
+        7700,
+        7950,
+        8200
+      ],
+      "verbatims": [
+        "r/IndianSkincareAddicts: \"HOCl spray right after stepping off the Delhi Metro saved my barrier from sweat breakouts.\"",
+        "Social Commerce: Strong bundling alongside pocket sunscreens and blotting papers."
+      ],
+      "whiteSpace": "Offer twin-packs (100ml gym bag + 30ml pocket mist) positioned for Indian monsoon and summer humidity."
+    },
+    {
+      "id": "fermented-rice-kachnar-ampoules",
+      "title": "Fermented Rice Water + Kachnar Barrier Repair Ampoules",
+      "type": "Flavour/Ingredient",
+      "category": "Beauty & Skincare",
+      "geo": "Tier-2 & Bharat",
+      "dailyMentions": 8950,
+      "velocity14d": 37,
+      "activeProfile": "Saccharomyces Rice Filtrate + Bauhinia (Kachnar) Bark + 5 Ceramides",
+      "packFormat": "7 x 2ml Mono-Dose Glass/BFS Ampoules · ₹499",
+      "humanNeed": "Bridging trusted Indian kitchen/Ayurvedic heritage with clinical barrier repair",
+      "behaviorDetail": "Tier-2 and Metro buyers gravitating toward \"Indo-Ferment\" skincare that feels culturally familiar yet clinically potent.",
+      "channels": {
+        "qcomm": 28,
+        "social": 40,
+        "search": 22,
+        "reddit": 10
+      },
+      "dailySeries14d": [
+        6100,
+        6300,
+        6500,
+        6750,
+        6950,
+        7150,
+        7400,
+        7600,
+        7850,
+        8050,
+        8300,
+        8500,
+        8750,
+        8950
+      ],
+      "verbatims": [
+        "YouTube Shorts India: \"7-day glass skin ampoule challenge\" driving strong Tier-2 D2C orders.",
+        "Google Trends IN: Rising co-search of \"fermented rice ceramide\" + \"sensitive barrier repair\"."
+      ],
+      "whiteSpace": "Single-dose sterile ampoules prevent preservative irritation in high-heat Indian bathroom storage."
+    },
+    {
+      "id": "l-theanine-lions-mane-chai-rtd",
+      "title": "L-Theanine + Lion’s Mane Cognitive Chai & Cold Brew RTD",
+      "type": "Flavour/Ingredient",
+      "category": "Wellness & Supplements",
+      "geo": "Metro Tier-1",
+      "dailyMentions": 7400,
+      "velocity14d": 48,
+      "activeProfile": "200mg L-Theanine + 500mg Lion’s Mane + Assam Kadak / Chikmagalur Brew",
+      "packFormat": "200ml Tetra / Can · ₹95–₹130",
+      "humanNeed": "Jitter-free deep work focus without afternoon caffeine crash or acidity",
+      "behaviorDetail": "Tech and startup professionals replacing their third cup of sugary office chai with nootropic-infused functional brews.",
+      "channels": {
+        "qcomm": 39,
+        "social": 27,
+        "search": 19,
+        "reddit": 15
+      },
+      "dailySeries14d": [
+        4600,
+        4800,
+        5000,
+        5200,
+        5400,
+        5600,
+        5850,
+        6050,
+        6300,
+        6500,
+        6750,
+        6950,
+        7180,
+        7400
+      ],
+      "verbatims": [
+        "r/IndiaInvestments & startup threads: \"L-theanine + filter coffee RTD gives 4 hours of calm focus without gastric acidity.\"",
+        "Blinkit Office-Hub Stores: Peak order window between 10:30 AM and 3:30 PM."
+      ],
+      "whiteSpace": "Create low-sugar Cardamom & Ginger Nootropic Chai cans tailored for Indian palates."
+    },
+    {
+      "id": "dissolvable-oral-sleep-strips",
+      "title": "Dissolvable Oral Melatonin + Magnesium Mouth Strips",
+      "type": "Format",
+      "category": "Wellness & Supplements",
+      "geo": "Pan-India",
+      "dailyMentions": 6850,
+      "velocity14d": 41,
+      "activeProfile": "3mg Plant Melatonin + Magnesium Glycinate + Chamomile Thin Film",
+      "packFormat": "30 Oral Disintegrating Strips · ₹349–₹499",
+      "humanNeed": "Pill-fatigue relief and rapid sleep onset after late-night screen exposure",
+      "behaviorDetail": "Consumers rejecting bulky supplement bottles in favor of pocket-sized sublingual strips that dissolve in 5 seconds without water.",
+      "channels": {
+        "qcomm": 36,
+        "social": 34,
+        "search": 20,
+        "reddit": 10
+      },
+      "dailySeries14d": [
+        4500,
+        4680,
+        4850,
+        5020,
+        5200,
+        5380,
+        5560,
+        5740,
+        5920,
+        6100,
+        6280,
+        6460,
+        6650,
+        6850
+      ],
+      "verbatims": [
+        "Zepto Night-Owl Carts: 3.1x order surge between 10 PM and 1 AM in Mumbai, NCR, and Hyderabad.",
+        "Social Commerce: High engagement on \"pill-free bedside routine\" reels."
+      ],
+      "whiteSpace": "Expand thin-film strip format into iron + folate and vitamin D3+K2 for daily Indian micronutrient compliance."
+    },
+    {
+      "id": "hing-cumin-amla-gut-shots",
+      "title": "Hing, Roasted Cumin & Amla Gut-Reset Effervescent Shots",
+      "type": "Flavour/Ingredient",
+      "category": "Wellness & Supplements",
+      "geo": "Pan-India",
+      "dailyMentions": 6150,
+      "velocity14d": 35,
+      "activeProfile": "Compounded Asafoetida (Hing) + Jeera + 2B CFU Bacillus Coagulans",
+      "packFormat": "15 Effervescent Tablets / Sachets · ₹299",
+      "humanNeed": "Fast relief from bloating & spicy/oily food delivery heaviness",
+      "behaviorDetail": "Modernizing traditional jaljeera/hing-goli remedies into clinical-grade probiotic effervescent shots.",
+      "channels": {
+        "qcomm": 40,
+        "social": 28,
+        "search": 22,
+        "reddit": 10
+      },
+      "dailySeries14d": [
+        4200,
+        4350,
+        4500,
+        4650,
+        4800,
+        4950,
+        5100,
+        5250,
+        5400,
+        5550,
+        5700,
+        5850,
+        6000,
+        6150
+      ],
+      "verbatims": [
+        "Google Trends IN: Rising queries for \"probiotic jaljeera effervescent\" and \"bloating relief drink india\".",
+        "Swiggy Instamart: High co-purchase rate alongside weekend biryani and North Indian takeaway orders."
+      ],
+      "whiteSpace": "Co-market single-serve ₹25 sachets directly inside food-delivery checkout add-ons."
+    },
+    {
+      "id": "sal-leaf-bakuchiol-sun-serums",
+      "title": "Sal Leaf & Bakuchiol Gentle Retinol-Alternative Sun-Serums",
+      "type": "Flavour/Ingredient",
+      "category": "Beauty & Skincare",
+      "geo": "Tier-2 & Bharat",
+      "dailyMentions": 5400,
+      "velocity14d": 33,
+      "activeProfile": "1% Bakuchiol + Shorea Robusta (Sal) Extract + SPF 50 PA++++",
+      "packFormat": "50ml Dewy Serum-Sunscreen · ₹549–₹749",
+      "humanNeed": "Daytime anti-aging & pigmentation care without UV photosensitivity or white cast",
+      "behaviorDetail": "Indian consumers avoiding harsh prescription retinoids due to intense UV index, preferring daytime Bakuchiol + SPF hybrids.",
+      "channels": {
+        "qcomm": 26,
+        "social": 39,
+        "search": 23,
+        "reddit": 12
+      },
+      "dailySeries14d": [
+        3800,
+        3920,
+        4040,
+        4160,
+        4280,
+        4400,
+        4520,
+        4640,
+        4760,
+        4880,
+        5010,
+        5140,
+        5270,
+        5400
+      ],
+      "verbatims": [
+        "r/IndianSkincareAddicts: \"Bakuchiol + invisible fluid SPF cut my morning routine from 4 steps to 2 with zero white cast on NC42 skin.\"",
+        "Social Commerce: High conversion among 28–42 working women."
+      ],
+      "whiteSpace": "Formulate sweat-resistant, zero-white-cast tinted mineral + Bakuchiol hybrids across 4 Indian skin undertones."
+    }
+  ]
+}
