@@ -25,7 +25,7 @@
     steady: (g) => `Steady ${pct(g)}`,
     saturated: () => "High volume (capped)",
     building: () => "Building history",
-    "low volume": () => "Too few mentions",
+    "low volume": () => "Too little data",
     quiet: () => "No activity",
     "no data": () => "No data",
   };
@@ -169,6 +169,7 @@
     const items = [
       ["Rising, steady, falling", `A source shows "Rising" when the recent average is at least ${Math.round(t.rising * 100)}% above the earlier average, and "Falling" when it is ${Math.abs(Math.round(t.falling * 100))}% or more below.`],
       ["Time windows", `Google: last ${w.google_trends.recent_days} days vs the ${w.google_trends.prior_days} before. Reddit and YouTube: last ${w.reddit.recent_days} days vs the ${w.reddit.prior_days} before. Imports: last ${w.import.recent_days} days vs the ${w.import.prior_days} before.`],
+      ["Too little data", `Google reports zero interest on many days for small terms, so a jump from almost nothing looks like a huge percentage. Terms with zero interest on more than ${Math.round((t.sparse_zero_share || 0.4) * 100)}% of days, or very few Reddit or YouTube mentions, are marked "Too little data" and never counted as rising.`],
       ["Building history", "Reddit and YouTube are collected daily from the day the radar starts, so they need 1–2 weeks before they can be judged. Google Trends returns 3 months at once, so it can be judged from day one."],
       ["What each source measures", "Google: search interest in India (0–100, relative to each term's own peak). Reddit: posts in the watched subreddits mentioning the term. YouTube: short videos (under 4 min) published in the last 7 days in India-relevant results, capped at 50."],
       ["Agreement matters most", "One source rising can be noise, a single viral video or a news story. The same term rising on two or more independent sources is a much stronger signal worth writing about."],

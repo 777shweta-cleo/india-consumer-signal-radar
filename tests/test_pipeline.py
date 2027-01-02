@@ -20,7 +20,7 @@ CONFIG = {
     "geo": "IN",
     "categories": {
         "Food & Beverage": {"terms": ["protein water", "kombucha"], "discovery_seeds": ["protein"]},
-        "Beauty & Skincare": {"terms": ["spicule serum"], "discovery_seeds": ["serum"]},
+        "Beauty & Skincare": {"terms": ["spicule serum", "kombucha-sparse"], "discovery_seeds": ["serum"]},
     },
 }
 START = date(2026, 12, 1)
@@ -56,6 +56,7 @@ def snapshots():
                 {"term": "protein water", "series": g_series(20, 0.5)},
                 {"term": "kombucha", "series": g_series(40, 0)},
                 {"term": "spicule serum", "series": g_series(30, -0.2)},
+                {"term": "kombucha-sparse", "series": [[(day - timedelta(days=89 - k)).isoformat(), (40 if k > 80 else 0)] for k in range(90)]},
             ], "rising": [{"term": "sea buckthorn juice", "category": "Food & Beverage", "seed": "protein",
                            "value": 5000, "url": "https://trends.google.com/"}] if i > 25 else []},
             "reddit": {"status": "error", "message": "test outage", "posts": []} if i == 10 else
@@ -119,6 +120,9 @@ def main():
     st = {t["term"]: t for t in short["terms"]}["protein water"]["sources"]
     assert st["reddit"]["status"] == "building" and st["youtube"]["status"] == "building"
     assert short["discovered"]["reddit_note"].startswith("Needs at least")
+
+    sp = terms["kombucha-sparse"]["sources"]["google_trends"]
+    assert sp["status"] == "low volume" and sp["growth"] is None, sp["status"]
 
     # trade press: context only, de-duplicated by URL, never counted as a rising source
     assert kb["industry_news"]["articles_30d"] == 3, kb["industry_news"]

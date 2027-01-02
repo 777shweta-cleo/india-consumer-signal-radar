@@ -20,6 +20,7 @@ IST = timezone(timedelta(hours=5, minutes=30))
 # Thresholds (also shown on the dashboard's methodology note)
 RISING = 0.25      # +25% or more vs the prior window
 FALLING = -0.20    # -20% or worse
+SPARSE_ZERO_SHARE = 0.40  # Google series with zero interest on more than 40% of days are too thin to judge
 SOURCE_RULES = {
     # source: (recent window days, prior window days, min points recent, min points prior, label, unit)
     "google_trends": (28, 56, 14, 28, "Google search interest", "index 0–100, India, 3 months"),
@@ -132,6 +133,11 @@ def build(config, snaps, imports_root=None):
         src = w["sources"].get("google_trends")
         if src:
             src["growth"], src["status"] = window_growth(src["series"], "google_trends", min_recent_volume=14)
+            # Sparse series (Google reports 0 on many days) swing wildly from a near-zero base.
+            values = [v for _, v in src["series"]]
+            src["zero_share"] = round(sum(1 for v in values if v == 0) / len(values), 2) if values else None
+            if src["zero_share"] is not None and src["zero_share"] > SPARSE_ZERO_SHARE:
+                src["growth"], src["status"] = None, "low volume"
             src["latest"] = src["series"][-1][1] if src["series"] else None
             src["evidence"] = [{"title": f"Google Trends: '{w['term']}' in India, last 3 months", "url": src["url"]}]
 
@@ -371,7 +377,7 @@ def build(config, snaps, imports_root=None):
         "source_health": health,
         "imports": imports_health,
         "source_labels": labels,
-        "thresholds": {"rising": RISING, "falling": FALLING,
+        "thresholds": {"rising": RISING, "falling": FALLING, "sparse_zero_share": SPARSE_ZERO_SHARE,
                        "windows": {k: {"recent_days": v[0], "prior_days": v[1]} for k, v in SOURCE_RULES.items()}},
         "terms": terms,
         "discovered": {"google": google_disc[:40], "reddit": reddit_disc, "reddit_note": reddit_note},
