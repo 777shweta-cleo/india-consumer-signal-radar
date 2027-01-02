@@ -16,7 +16,9 @@ PAUSE_SECONDS = 6
 
 def _client():
     from pytrends.request import TrendReq
-    return TrendReq(hl="en-IN", tz=330, timeout=(10, 30), retries=2, backoff_factor=1.0)
+    # retries=0: pytrends builds urllib3 Retry with a removed argument (method_whitelist) when retries > 0.
+    # Rate-limit retries are handled by _with_retry below instead.
+    return TrendReq(hl="en-IN", tz=330, timeout=(10, 30), retries=0, backoff_factor=0)
 
 
 def _with_retry(fn):
