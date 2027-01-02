@@ -1,0 +1,486 @@
+{
+ "date": "2027-01-02",
+ "collected_at": "2027-01-02T14:12:55+05:30",
+ "sources": {
+  "google_trends": {
+   "status": "error",
+   "message": "All 39 Google Trends requests failed. First error: interest 'protein water': Retry.__init__() got an unexpected keyword argument 'method_whitelist'",
+   "interest": [],
+   "rising": [],
+   "errors": [
+    "interest 'protein water': Retry.__init__() got an unexpected keyword argument 'method_whitelist'",
+    "interest 'clear whey': Retry.__init__() got an unexpected keyword argument 'method_whitelist'",
+    "interest 'protein makhana': Retry.__init__() got an unexpected keyword argument 'method_whitelist'",
+    "interest 'millet snacks': Retry.__init__() got an unexpected keyword argument 'method_whitelist'",
+    "interest 'kombucha': Retry.__init__() got an unexpected keyword argument 'method_whitelist'",
+    "interest 'electrolyte drink': Retry.__init__() got an unexpected keyword argument 'method_whitelist'",
+    "interest 'a2 ghee': Retry.__init__() got an unexpected keyword argument 'method_whitelist'",
+    "interest 'prebiotic soda': Retry.__init__() got an unexpected keyword argument 'method_whitelist'",
+    "interest 'sugar free chocolate': Retry.__init__() got an unexpected keyword argument 'method_whitelist'",
+    "interest 'cold brew coffee': Retry.__init__() got an unexpected keyword argument 'method_whitelist'",
+    "rising 'protein': Retry.__init__() got an unexpected keyword argument 'method_whitelist'",
+    "rising 'healthy snacks': Retry.__init__() got an unexpected keyword argument 'method_whitelist'",
+    "rising 'drink': Retry.__init__() got an unexpected keyword argument 'method_whitelist'",
+    "interest 'spicule serum': Retry.__init__() got an unexpected keyword argument 'method_whitelist'",
+    "interest 'hypochlorous acid spray': Retry.__init__() got an unexpected keyword argument 'method_whitelist'",
+    "interest 'rosemary oil': Retry.__init__() got an unexpected keyword argument 'method_whitelist'",
+    "interest 'bakuchiol': Retry.__init__() got an unexpected keyword argument 'method_whitelist'",
+    "interest 'tinted sunscreen': Retry.__init__() got an unexpected keyword argument 'method_whitelist'",
+    "interest 'peptide serum': Retry.__init__() got an unexpected keyword argument 'method_whitelist'",
+    "interest 'lip oil': Retry.__init__() got an unexpected keyword argument 'method_whitelist'",
+    "interest 'korean sunscreen': Retry.__init__() got an unexpected keyword argument 'method_whitelist'",
+    "interest 'ceramide moisturizer': Retry.__init__() got an unexpected keyword argument 'method_whitelist'",
+    "interest 'mini serum': Retry.__init__() got an unexpected keyword argument 'method_whitelist'",
+    "rising 'serum': Retry.__init__() got an unexpected keyword argument 'method_whitelist'",
+    "rising 'sunscreen': Retry.__init__() got an unexpected keyword argument 'method_whitelist'",
+    "rising 'hair growth': Retry.__init__() got an unexpected keyword argument 'method_whitelist'",
+    "interest 'magnesium glycinate': Retry.__init__() got an unexpected keyword argument 'method_whitelist'",
+    "interest 'melatonin gummies': Retry.__init__() got an unexpected keyword argument 'method_whitelist'",
+    "interest 'ashwagandha': Retry.__init__() got an unexpected keyword argument 'method_whitelist'",
+    "interest 'creatine': Retry.__init__() got an unexpected keyword argument 'method_whitelist'",
+    "interest 'lions mane': Retry.__init__() got an unexpected keyword argument 'method_whitelist'",
+    "interest 'collagen': Retry.__init__() got an unexpected keyword argument 'method_whitelist'",
+    "interest 'shilajit': Retry.__init__() got an unexpected keyword argument 'method_whitelist'",
+    "interest 'apple cider vinegar': Retry.__init__() got an unexpected keyword argument 'method_whitelist'",
+    "interest 'gut health': Retry.__init__() got an unexpected keyword argument 'method_whitelist'",
+    "interest 'electrolytes': Retry.__init__() got an unexpected keyword argument 'method_whitelist'",
+    "rising 'supplement': Retry.__init__() got an unexpected keyword argument 'method_whitelist'",
+    "rising 'gummies': Retry.__init__() got an unexpected keyword argument 'method_whitelist'",
+    "rising 'gut health': Retry.__init__() got an unexpected keyword argument 'method_whitelist'"
+   ]
+  },
+  "reddit": {
+   "status": "skipped",
+   "message": "Reddit API keys not set. Reddit closed new API access requests on 31 Oct 2026, so this only works with credentials approved earlier.",
+   "posts": []
+  },
+  "youtube": {
+   "status": "skipped",
+   "message": "YouTube API key not set (YOUTUBE_API_KEY).",
+   "observations": []
+  },
+  "trade_press": {
+   "status": "ok",
+   "message": "59 headlines from 3 feeds; 2 mention a watchlist term.",
+   "articles": [
+    {
+     "url": "https://www.nutraingredients.com/Article/2026/12/24/the-most-read-articles-on-nutraingredients-apac-in-2026/",
+     "publication": "NutraIngredients",
+     "title": "The most-read articles on NutraIngredients APAC in 2026",
+     "published": "2026-12-24",
+     "terms": []
+    },
+    {
+     "url": "https://www.nutraingredients.com/Article/2026/12/23/state-supplement-regulations-whats-ahead-in-2027/",
+     "publication": "NutraIngredients",
+     "title": "Industry braces for fresh state rules on dietary supplements",
+     "published": "2026-12-23",
+     "terms": []
+    },
+    {
+     "url": "https://www.nutraingredients.com/Article/2026/12/23/bapp-at-15-90-of-industry-respondents-report-changes-to-quality-control-practices/",
+     "publication": "NutraIngredients",
+     "title": "BAPP at 15: 90% of industry respondents report changes to quality control practices",
+     "published": "2026-12-23",
+     "terms": []
+    },
+    {
+     "url": "https://www.nutraingredients.com/Article/2026/12/23/ritual-impact-report-highlights-company-success-amid-changing-legal-scientific-climates/",
+     "publication": "NutraIngredients",
+     "title": "Ritual Impact Report highlights company success amid changing legal, scientific climates",
+     "published": "2026-12-23",
+     "terms": []
+    },
+    {
+     "url": "https://www.nutraingredients.com/Article/2026/12/23/ai-driven-diet-recommendations-show-promise-for-weight-loss/",
+     "publication": "NutraIngredients",
+     "title": "AI-assisted nutrition recommendations show potential for weight management",
+     "published": "2026-12-23",
+     "terms": [
+      "gut health"
+     ]
+    },
+    {
+     "url": "https://www.nutraingredients.com/Article/2026/12/23/ehpm-in-2026-and-looking-ahead-to-2027/",
+     "publication": "NutraIngredients",
+     "title": "EHPM reflects on 2026 regulatory challenges and sets priorities for 2027",
+     "published": "2026-12-23",
+     "terms": []
+    },
+    {
+     "url": "https://www.nutraingredients.com/Article/2026/12/23/2026-developments-in-japans-health-food-market/",
+     "publication": "NutraIngredients",
+     "title": "2026 developments in Japan’s health food market",
+     "published": "2026-12-23",
+     "terms": []
+    },
+    {
+     "url": "https://www.nutraingredients.com/Article/2026/12/22/editors-picks-our-favorite-articles-of-2026/",
+     "publication": "NutraIngredients",
+     "title": "Editors’ picks: Our favorite articles of 2026",
+     "published": "2026-12-22",
+     "terms": []
+    },
+    {
+     "url": "https://www.nutraingredients.com/Article/2026/12/22/seed-helps-ulta-gain-ground-on-its-wellness-strategy-with-nationwide-partnership/",
+     "publication": "NutraIngredients",
+     "title": "Seed helps Ulta gain ground on its wellness strategy with nationwide partnership",
+     "published": "2026-12-22",
+     "terms": []
+    },
+    {
+     "url": "https://www.nutraingredients.com/Article/2026/12/22/could-heavy-metal-disclosures-drive-prenatal-reformulation/",
+     "publication": "NutraIngredients",
+     "title": "Could heavy metal disclosures drive prenatal reformulation?",
+     "published": "2026-12-22",
+     "terms": []
+    },
+    {
+     "url": "https://www.nutraingredients.com/Article/2026/12/22/scott-bass-on-the-golden-opportunity-of-fdas-gras-reforms/",
+     "publication": "NutraIngredients",
+     "title": "‘A golden opportunity’: Scott Bass says FDA’s GRAS reforms could transform supplement oversight",
+     "published": "2026-12-22",
+     "terms": []
+    },
+    {
+     "url": "https://www.nutraingredients.com/Article/2026/12/22/chemi-secures-first-eu-novel-food-authorization-for-alpha-gpc/",
+     "publication": "NutraIngredients",
+     "title": "Chemi gains first EU Novel Food authorization for alpha-GPC",
+     "published": "2026-12-22",
+     "terms": []
+    },
+    {
+     "url": "https://www.nutraingredients.com/Article/2026/12/22/know-your-novel-food-status-building-clarity-in-a-murky-mushroom-category/",
+     "publication": "NutraIngredients",
+     "title": "Know your Novel Food status: Building clarity in a murky mushroom category",
+     "published": "2026-12-22",
+     "terms": []
+    },
+    {
+     "url": "https://www.nutraingredients.com/Article/2026/12/22/vita-actives-partners-fermotein-to-deliver-mycelium-protein-across-europe/",
+     "publication": "NutraIngredients",
+     "title": "Vita Actives partners The Protein Brewery to deliver mycelium protein across Europe",
+     "published": "2026-12-22",
+     "terms": []
+    },
+    {
+     "url": "https://www.nutraingredients.com/Article/2026/12/22/rohto-group-debuts-sports-nutrition-range/",
+     "publication": "NutraIngredients",
+     "title": "Rohto Group debuts sports nutrition range featuring globin peptide",
+     "published": "2026-12-22",
+     "terms": []
+    },
+    {
+     "url": "https://www.nutraingredients.com/Article/2026/12/21/people-on-the-move-new-nutra-jobs-of-fall-2026/",
+     "publication": "NutraIngredients",
+     "title": "People on the move: New nutra jobs of fall 2026",
+     "published": "2026-12-21",
+     "terms": []
+    },
+    {
+     "url": "https://www.nutraingredients.com/Article/2026/12/21/lions-mane-may-improve-cognitive-performance-and-wellbeing/",
+     "publication": "NutraIngredients",
+     "title": "Lion’s Mane may improve cognitive performance and wellbeing: Real-world human trial",
+     "published": "2026-12-21",
+     "terms": []
+    },
+    {
+     "url": "https://www.nutraingredients.com/Article/2026/12/21/botanical-sourcing-in-2027-costs-crops-and-compounds/",
+     "publication": "NutraIngredients",
+     "title": "Botanical sourcing in 2027: Costs, crops and compounds",
+     "published": "2026-12-21",
+     "terms": []
+    },
+    {
+     "url": "https://www.nutraingredients.com/Article/2026/12/21/lone-star-completes-3bn-acquisition-of-capsugel-from-lonza/",
+     "publication": "NutraIngredients",
+     "title": "Inside the $3 billion deal: Lone Star completes acquisition of Capsugel from Lonza",
+     "published": "2026-12-21",
+     "terms": []
+    },
+    {
+     "url": "https://www.nutraingredients.com/Article/2026/12/21/europes-food-supplement-sector-lessons-from-2026/",
+     "publication": "NutraIngredients",
+     "title": "Europe’s food supplement sector: Lessons from 2026",
+     "published": "2026-12-21",
+     "terms": []
+    },
+    {
+     "url": "https://www.foodnavigator.com/Article/2026/12/24/upfs-costco-price-cuts-and-mintels-2027-predictions/",
+     "publication": "FoodNavigator",
+     "title": "From regulatory scrutiny to retail price wars: What’s next for food and beverage?",
+     "published": "2026-12-24",
+     "terms": []
+    },
+    {
+     "url": "https://www.dairyreporter.com/Article/2026/12/23/functional-coffee-in-2027-why-protein-alone-isnt-enough/",
+     "publication": "FoodNavigator",
+     "title": "Functional coffee in 2027: Why protein alone isn’t enough",
+     "published": "2026-12-23",
+     "terms": []
+    },
+    {
+     "url": "https://www.foodnavigator.com/Article/2026/12/23/2027s-challenges-for-food-and-beverage/",
+     "publication": "FoodNavigator",
+     "title": "2027 will be a tough year for food and beverage",
+     "published": "2026-12-23",
+     "terms": []
+    },
+    {
+     "url": "https://www.foodnavigator.com/Article/2026/12/23/health-trends-in-food-in-2027/",
+     "publication": "FoodNavigator",
+     "title": "Big health trends in food: How will they fare in 2027?",
+     "published": "2026-12-23",
+     "terms": [
+      "collagen"
+     ]
+    },
+    {
+     "url": "https://www.foodnavigator.com/Article/2026/12/23/mycotechnologys-zukora-receives-fda-no-questions-letter/",
+     "publication": "FoodNavigator",
+     "title": "Sweet proteins gain regulatory momentum as MycoTechnology’s Zukora advances",
+     "published": "2026-12-23",
+     "terms": []
+    },
+    {
+     "url": "https://www.foodmanufacture.co.uk/Article/2026/12/23/fatal-uk-salmonella-outbreak-linked-to-pre-cut-mangoes/",
+     "publication": "FoodNavigator",
+     "title": "Fatal UK salmonella outbreak attributed to pre-cut mangoes",
+     "published": "2026-12-23",
+     "terms": []
+    },
+    {
+     "url": "https://www.dairyreporter.com/Article/2026/12/23/eu-takes-china-to-world-trade-organization-over-dairy-tariffs/",
+     "publication": "FoodNavigator",
+     "title": "EU takes China to World Trade Organization over dairy tariffs",
+     "published": "2026-12-23",
+     "terms": []
+    },
+    {
+     "url": "https://www.foodnavigator.com/Article/2026/12/23/big-food-in-2027-whats-next-for-nestle-mars-ferrero-mondelez-pepsico-and-hershey/",
+     "publication": "FoodNavigator",
+     "title": "Big Food 2027: Mergers, acquisitions and major shake-ups",
+     "published": "2026-12-23",
+     "terms": []
+    },
+    {
+     "url": "https://www.beveragedaily.com/Article/2026/12/23/the-next-protein-opportunity-can-brands-make-protein-refreshing/",
+     "publication": "FoodNavigator",
+     "title": "The next protein opportunity: Can brands make protein refreshing?",
+     "published": "2026-12-23",
+     "terms": []
+    },
+    {
+     "url": "https://www.foodnavigator.com/Article/2026/12/23/india-functional-foods-25bn-opportunity-faces-regulatory-squeeze/",
+     "publication": "FoodNavigator",
+     "title": "India functional foods: $25bn opportunity faces regulatory squeeze",
+     "published": "2026-12-23",
+     "terms": []
+    },
+    {
+     "url": "https://www.bakeryandsnacks.com/Article/2026/12/23/puratos-reveals-whats-next-for-bakery-in-2027/",
+     "publication": "FoodNavigator",
+     "title": "Puratos bets on three bakery trends for 2027",
+     "published": "2026-12-23",
+     "terms": []
+    },
+    {
+     "url": "https://www.foodnavigator.com/Article/2026/12/23/top-10-anz-stories-from-2026/",
+     "publication": "FoodNavigator",
+     "title": "Top 10 ANZ stories from 2026",
+     "published": "2026-12-23",
+     "terms": []
+    },
+    {
+     "url": "https://www.foodnavigator.com/Article/2026/12/22/eudr-is-industry-ready/",
+     "publication": "FoodNavigator",
+     "title": "EUDR: With one week to go, is industry ready?",
+     "published": "2026-12-22",
+     "terms": []
+    },
+    {
+     "url": "https://www.foodnavigator.com/Article/2026/12/22/2026-farm-bill-key-changes-for-the-food-industry/",
+     "publication": "FoodNavigator",
+     "title": "Food industry welcomes 2026 Farm Bill, but SNAP concerns remain",
+     "published": "2026-12-22",
+     "terms": []
+    },
+    {
+     "url": "https://www.foodnavigator.com/Article/2026/12/22/new-york-advances-food-labeling-and-sourcing-reforms/",
+     "publication": "FoodNavigator",
+     "title": "New York joins growing push to reform food labeling and public purchasing",
+     "published": "2026-12-22",
+     "terms": []
+    },
+    {
+     "url": "https://www.confectionerynews.com/Article/2026/12/22/nestle-celebrates-135-years-of-allens-confectionery-brand/",
+     "publication": "FoodNavigator",
+     "title": "Nestlé marks 135 years of an icon",
+     "published": "2026-12-22",
+     "terms": []
+    },
+    {
+     "url": "https://www.foodnavigator.com/Article/2026/12/22/beyond-meats-ethan-brown-on-the-future-of-plant-based/",
+     "publication": "FoodNavigator",
+     "title": "5 things Beyond Meat’s outgoing CEO told us before exit",
+     "published": "2026-12-22",
+     "terms": []
+    },
+    {
+     "url": "https://www.foodnavigator.com/Article/2026/12/22/food-and-beverage-trends-2027-three-battles-shaping-the-industry/",
+     "publication": "FoodNavigator",
+     "title": "Battle of the Trends 2027: Contenders Announced",
+     "published": "2026-12-22",
+     "terms": []
+    },
+    {
+     "url": "https://www.foodnavigator.com/Article/2026/12/22/microplastics-in-milk-how-can-dairy-cut-exposure/",
+     "publication": "FoodNavigator",
+     "title": "Microplastics in milk: How can dairy cut exposure?",
+     "published": "2026-12-22",
+     "terms": []
+    },
+    {
+     "url": "https://www.foodnavigator.com/Article/2026/12/22/top-10-india-stories-in-2026/",
+     "publication": "FoodNavigator",
+     "title": "Top 10 India stories in 2026",
+     "published": "2026-12-22",
+     "terms": []
+    },
+    {
+     "url": "https://cosmeticsbusiness.com/from-first-scent-to-first-sale-start-ups",
+     "publication": "Cosmetics Business",
+     "title": "From first scent to first sale, start-ups need the right outsourcing partner for their fragrance journey",
+     "published": "2026-12-21",
+     "terms": []
+    },
+    {
+     "url": "https://cosmeticsbusiness.com/procter-gamble-to-acquire-drmtlgy-expanding-dermocosmetics",
+     "publication": "Cosmetics Business",
+     "title": "Procter & Gamble to acquire Drmtlgy expanding dermocosmetics presence",
+     "published": "2026-12-17",
+     "terms": []
+    },
+    {
+     "url": "https://cosmeticsbusiness.com/loreal-to-acquire-10-stake-giorgio-armani-group",
+     "publication": "Cosmetics Business",
+     "title": "L’Oréal to acquire 10% stake and board seat in Giorgio Armani Group",
+     "published": "2026-12-17",
+     "terms": []
+    },
+    {
+     "url": "https://cosmeticsbusiness.com/activon-advancing-sustainable-ingredient-solutions-and-expanding-global",
+     "publication": "Cosmetics Business",
+     "title": "ACTIVON: advancing sustainable ingredient solutions and expanding global ambitions",
+     "published": "2026-12-17",
+     "terms": []
+    },
+    {
+     "url": "https://cosmeticsbusiness.com/est%C3%A9e-lauder-partners-with-stanford-school-of-medicine",
+     "publication": "Cosmetics Business",
+     "title": "Estée Lauder partners with Stanford School of Medicine on study to advance skin longevity research",
+     "published": "2026-12-17",
+     "terms": []
+    },
+    {
+     "url": "https://cosmeticsbusiness.com/olive-young-to-open-third-us-store",
+     "publication": "Cosmetics Business",
+     "title": "Olive Young to open third US store as retailer ramps up plans to crack America",
+     "published": "2026-12-17",
+     "terms": []
+    },
+    {
+     "url": "https://cosmeticsbusiness.com/cosmetics-business-our-favourite-beauty-launches-2026",
+     "publication": "Cosmetics Business",
+     "title": "Cosmetics Business picks: 16 of our favourite beauty launches from 2026",
+     "published": "2026-12-17",
+     "terms": []
+    },
+    {
+     "url": "https://cosmeticsbusiness.com/fragrance-in-2027-the-rise-of-perfume-as",
+     "publication": "Cosmetics Business",
+     "title": "Fragrance in 2027: the rise of perfume as skin care and jewellery",
+     "published": "2026-12-17",
+     "terms": []
+    },
+    {
+     "url": "https://cosmeticsbusiness.com/arbelle-introduces-makeup-look-try-on-to-drive",
+     "publication": "Cosmetics Business",
+     "title": "Arbelle introduces Makeup Look Try-On to drive multi-product purchases",
+     "published": "2026-12-16",
+     "terms": []
+    },
+    {
+     "url": "https://cosmeticsbusiness.com/beyond-innovation-revieve-s-new-beauty-playbook-sets-the",
+     "publication": "Cosmetics Business",
+     "title": "Beyond innovation: Revieve's new Beauty Playbook sets the strategic agenda for 2027 and beyond",
+     "published": "2026-12-16",
+     "terms": []
+    },
+    {
+     "url": "https://cosmeticsbusiness.com/gorgeous-retail-group-launches-e-commerce-accelerator-propel",
+     "publication": "Cosmetics Business",
+     "title": "Gorgeous Retail Group launches e-commerce accelerator: Propel by GRG",
+     "published": "2026-12-16",
+     "terms": []
+    },
+    {
+     "url": "https://cosmeticsbusiness.com/matrixyl-has-a-second-life-outside-the-jar",
+     "publication": "Cosmetics Business",
+     "title": "Matrixyl has a second life outside the jar, and peptide skincare brands should pay attention",
+     "published": "2026-12-16",
+     "terms": []
+    },
+    {
+     "url": "https://cosmeticsbusiness.com/beauty-s-environmental-policies-and-partnerships-which-shaped-2026",
+     "publication": "Cosmetics Business",
+     "title": "Beauty's environmental policies and partnerships which shaped 2026",
+     "published": "2026-12-16",
+     "terms": []
+    },
+    {
+     "url": "https://cosmeticsbusiness.com/cosmetics-business-team-picks-5-trends-2027",
+     "publication": "Cosmetics Business",
+     "title": "Cosmetics Business team picks: 5 trends destined to shake up beauty in 2027",
+     "published": "2026-12-16",
+     "terms": []
+    },
+    {
+     "url": "https://cosmeticsbusiness.com/inolex-strengthens-direct-customer-engagement-in-india",
+     "publication": "Cosmetics Business",
+     "title": "Inolex strengthens direct customer engagement in India",
+     "published": "2026-12-16",
+     "terms": []
+    },
+    {
+     "url": "https://cosmeticsbusiness.com/anti-pollution-hair-care-robust-testing-substantiates-protection-claims",
+     "publication": "Cosmetics Business",
+     "title": "Anti-pollution hair care: How robust testing substantiates protection claims",
+     "published": "2026-12-16",
+     "terms": []
+    },
+    {
+     "url": "https://cosmeticsbusiness.com/jones-road-beauty-names-jessica-padula-chief-marketing-officer",
+     "publication": "Cosmetics Business",
+     "title": "Jones Road Beauty names Jessica Padula Chief Marketing Officer as it enters ‘next chapter’",
+     "published": "2026-12-16",
+     "terms": []
+    },
+    {
+     "url": "https://cosmeticsbusiness.com/dr-vanita-rattan-plans-to-scale-her-skin-care-business",
+     "publication": "Cosmetics Business",
+     "title": "Dr Vanita Rattan plans to scale her skin care business ‘in a much bigger way’ in 2027",
+     "published": "2026-12-16",
+     "terms": []
+    },
+    {
+     "url": "https://cosmeticsbusiness.com/plot-twist-unpredictable-beauty-drops-will-be-the",
+     "publication": "Cosmetics Business",
+     "title": "Plot twist: Unpredictable beauty drops will be the new normal for brands in 2027",
+     "published": "2026-12-15",
+     "terms": []
+    }
+   ]
+  }
+ }
+}

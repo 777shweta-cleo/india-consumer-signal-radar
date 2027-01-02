@@ -1,40 +1,40 @@
 {
- "generated_at": "2027-01-02T14:11:34+05:30",
- "latest_snapshot": null,
- "snapshots": 0,
+ "generated_at": "2027-01-02T14:16:53+05:30",
+ "latest_snapshot": "2027-01-02",
+ "snapshots": 1,
  "geo": "IN",
  "source_health": {
   "google_trends": {
    "label": "Google Trends",
-   "status": "never run",
-   "message": "No collection has run yet.",
-   "last_run": null,
+   "status": "error",
+   "message": "All 39 Google Trends requests failed. First error: interest 'protein water': Retry.__init__() got an unexpected keyword argument 'method_whitelist'",
+   "last_run": "2027-01-02",
    "last_success": null,
    "days_collected": 0
   },
   "reddit": {
    "label": "Reddit",
-   "status": "never run",
-   "message": "No collection has run yet.",
-   "last_run": null,
+   "status": "skipped",
+   "message": "Reddit API keys not set. Reddit closed new API access requests on 31 Oct 2026, so this only works with credentials approved earlier.",
+   "last_run": "2027-01-02",
    "last_success": null,
    "days_collected": 0
   },
   "youtube": {
    "label": "YouTube",
-   "status": "never run",
-   "message": "No collection has run yet.",
-   "last_run": null,
+   "status": "skipped",
+   "message": "YouTube API key not set (YOUTUBE_API_KEY).",
+   "last_run": "2027-01-02",
    "last_success": null,
    "days_collected": 0
   },
   "trade_press": {
    "label": "Industry news (global)",
-   "status": "never run",
-   "message": "No collection has run yet.",
-   "last_run": null,
-   "last_success": null,
-   "days_collected": 0
+   "status": "ok",
+   "message": "59 headlines from 3 feeds; 2 mention a watchlist term.",
+   "last_run": "2027-01-02",
+   "last_success": "2027-01-02",
+   "days_collected": 1
   }
  },
  "imports": {
@@ -422,9 +422,15 @@
    "category": "Wellness",
    "sources": {},
    "industry_news": {
-    "articles_30d": 0,
+    "articles_30d": 1,
     "ahead_of_india_search": false,
-    "evidence": []
+    "evidence": [
+     {
+      "title": "FoodNavigator: Big health trends in food: How will they fare in 2027?",
+      "url": "https://www.foodnavigator.com/Article/2026/12/23/health-trends-in-food-in-2027/",
+      "detail": "Published 2026-12-23"
+     }
+    ]
    },
    "rising_sources": [],
    "judged_sources": 0,
@@ -461,9 +467,15 @@
    "category": "Wellness",
    "sources": {},
    "industry_news": {
-    "articles_30d": 0,
+    "articles_30d": 1,
     "ahead_of_india_search": false,
-    "evidence": []
+    "evidence": [
+     {
+      "title": "NutraIngredients: AI-assisted nutrition recommendations show potential for weight management",
+      "url": "https://www.nutraingredients.com/Article/2026/12/23/ai-driven-diet-recommendations-show-promise-for-weight-loss/",
+      "detail": "Published 2026-12-23"
+     }
+    ]
    },
    "rising_sources": [],
    "judged_sources": 0,
