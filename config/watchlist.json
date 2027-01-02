@@ -1,0 +1,94 @@
+{
+  "_note": "Edit freely. 'terms' are tracked daily on every source. 'discovery_seeds' are broad words used to find NEW rising searches on Google Trends. Keep the total number of terms under about 40 so the free YouTube quota (10,000 units/day) and Google Trends rate limits hold.",
+  "geo": "IN",
+  "categories": {
+    "Food & Beverage": {
+      "terms": [
+        "protein water",
+        "clear whey",
+        "protein makhana",
+        "millet snacks",
+        "kombucha",
+        "electrolyte drink",
+        "a2 ghee",
+        "prebiotic soda",
+        "sugar free chocolate",
+        "cold brew coffee"
+      ],
+      "discovery_seeds": [
+        "protein",
+        "healthy snacks",
+        "drink"
+      ]
+    },
+    "Beauty & Skincare": {
+      "terms": [
+        "spicule serum",
+        "hypochlorous acid spray",
+        "rosemary oil",
+        "bakuchiol",
+        "tinted sunscreen",
+        "peptide serum",
+        "lip oil",
+        "korean sunscreen",
+        "ceramide moisturizer",
+        "mini serum"
+      ],
+      "discovery_seeds": [
+        "serum",
+        "sunscreen",
+        "hair growth"
+      ]
+    },
+    "Wellness": {
+      "terms": [
+        "magnesium glycinate",
+        "melatonin gummies",
+        "ashwagandha",
+        "creatine",
+        "lions mane",
+        "collagen",
+        "shilajit",
+        "apple cider vinegar",
+        "gut health",
+        "electrolytes"
+      ],
+      "discovery_seeds": [
+        "supplement",
+        "gummies",
+        "gut health"
+      ]
+    }
+  },
+  "reddit": {
+    "subreddits": [
+      "IndianSkincareAddicts",
+      "IndianMakeupAddicts",
+      "Fitness_India",
+      "IndianFood",
+      "AskIndianWomen"
+    ],
+    "posts_per_subreddit": 100
+  },
+  "youtube": {
+    "shorts_only": true,
+    "lookback_days": 7
+  },
+  "trade_press": {
+    "_note": "Public RSS feeds of industry news sites, checked Jan 2027. Global coverage, not India-specific. Only headlines, dates and links are stored. Nutrition Insight / Food Ingredients First (CNS Media) are excluded because their robots.txt blocks automated access to the feed.",
+    "feeds": [
+      {
+        "name": "NutraIngredients",
+        "url": "https://www.nutraingredients.com/arc/outboundfeeds/rss/"
+      },
+      {
+        "name": "FoodNavigator",
+        "url": "https://www.foodnavigator.com/arc/outboundfeeds/rss/"
+      },
+      {
+        "name": "Cosmetics Business",
+        "url": "https://cosmeticsbusiness.com/rss"
+      }
+    ]
+  }
+}

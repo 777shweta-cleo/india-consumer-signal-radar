@@ -1,0 +1,333 @@
+{
+ "generated_at": "2027-01-02T11:46:41+05:30",
+ "latest_snapshot": null,
+ "snapshots": 0,
+ "geo": "IN",
+ "source_health": {
+  "google_trends": {
+   "label": "Google Trends",
+   "status": "never run",
+   "message": "No collection has run yet.",
+   "last_run": null,
+   "last_success": null,
+   "days_collected": 0
+  },
+  "reddit": {
+   "label": "Reddit",
+   "status": "never run",
+   "message": "No collection has run yet.",
+   "last_run": null,
+   "last_success": null,
+   "days_collected": 0
+  },
+  "youtube": {
+   "label": "YouTube",
+   "status": "never run",
+   "message": "No collection has run yet.",
+   "last_run": null,
+   "last_success": null,
+   "days_collected": 0
+  }
+ },
+ "imports": {
+  "qcomm": {
+   "files": 0,
+   "rows": 0,
+   "problems": [],
+   "latest_date": null
+  },
+  "social": {
+   "files": 0,
+   "rows": 0,
+   "problems": [],
+   "latest_date": null
+  }
+ },
+ "source_labels": {
+  "google_trends": {
+   "label": "Google search interest",
+   "unit": "index 0–100, India, 3 months"
+  },
+  "reddit": {
+   "label": "Reddit posts mentioning it",
+   "unit": "posts per day, watched subreddits"
+  },
+  "youtube": {
+   "label": "New short YouTube videos",
+   "unit": "videos published in prior 7 days (max 50)"
+  },
+  "import": {
+   "label": "Imported data",
+   "unit": "as supplied in CSV"
+  }
+ },
+ "thresholds": {
+  "rising": 0.25,
+  "falling": -0.2,
+  "windows": {
+   "google_trends": {
+    "recent_days": 28,
+    "prior_days": 56
+   },
+   "reddit": {
+    "recent_days": 7,
+    "prior_days": 21
+   },
+   "youtube": {
+    "recent_days": 7,
+    "prior_days": 21
+   },
+   "import": {
+    "recent_days": 28,
+    "prior_days": 56
+   }
+  }
+ },
+ "terms": [
+  {
+   "term": "protein water",
+   "category": "Food & Beverage",
+   "sources": {},
+   "rising_sources": [],
+   "judged_sources": 0,
+   "score": 0
+  },
+  {
+   "term": "clear whey",
+   "category": "Food & Beverage",
+   "sources": {},
+   "rising_sources": [],
+   "judged_sources": 0,
+   "score": 0
+  },
+  {
+   "term": "protein makhana",
+   "category": "Food & Beverage",
+   "sources": {},
+   "rising_sources": [],
+   "judged_sources": 0,
+   "score": 0
+  },
+  {
+   "term": "millet snacks",
+   "category": "Food & Beverage",
+   "sources": {},
+   "rising_sources": [],
+   "judged_sources": 0,
+   "score": 0
+  },
+  {
+   "term": "kombucha",
+   "category": "Food & Beverage",
+   "sources": {},
+   "rising_sources": [],
+   "judged_sources": 0,
+   "score": 0
+  },
+  {
+   "term": "electrolyte drink",
+   "category": "Food & Beverage",
+   "sources": {},
+   "rising_sources": [],
+   "judged_sources": 0,
+   "score": 0
+  },
+  {
+   "term": "a2 ghee",
+   "category": "Food & Beverage",
+   "sources": {},
+   "rising_sources": [],
+   "judged_sources": 0,
+   "score": 0
+  },
+  {
+   "term": "prebiotic soda",
+   "category": "Food & Beverage",
+   "sources": {},
+   "rising_sources": [],
+   "judged_sources": 0,
+   "score": 0
+  },
+  {
+   "term": "sugar free chocolate",
+   "category": "Food & Beverage",
+   "sources": {},
+   "rising_sources": [],
+   "judged_sources": 0,
+   "score": 0
+  },
+  {
+   "term": "cold brew coffee",
+   "category": "Food & Beverage",
+   "sources": {},
+   "rising_sources": [],
+   "judged_sources": 0,
+   "score": 0
+  },
+  {
+   "term": "spicule serum",
+   "category": "Beauty & Skincare",
+   "sources": {},
+   "rising_sources": [],
+   "judged_sources": 0,
+   "score": 0
+  },
+  {
+   "term": "hypochlorous acid spray",
+   "category": "Beauty & Skincare",
+   "sources": {},
+   "rising_sources": [],
+   "judged_sources": 0,
+   "score": 0
+  },
+  {
+   "term": "rosemary oil",
+   "category": "Beauty & Skincare",
+   "sources": {},
+   "rising_sources": [],
+   "judged_sources": 0,
+   "score": 0
+  },
+  {
+   "term": "bakuchiol",
+   "category": "Beauty & Skincare",
+   "sources": {},
+   "rising_sources": [],
+   "judged_sources": 0,
+   "score": 0
+  },
+  {
+   "term": "tinted sunscreen",
+   "category": "Beauty & Skincare",
+   "sources": {},
+   "rising_sources": [],
+   "judged_sources": 0,
+   "score": 0
+  },
+  {
+   "term": "peptide serum",
+   "category": "Beauty & Skincare",
+   "sources": {},
+   "rising_sources": [],
+   "judged_sources": 0,
+   "score": 0
+  },
+  {
+   "term": "lip oil",
+   "category": "Beauty & Skincare",
+   "sources": {},
+   "rising_sources": [],
+   "judged_sources": 0,
+   "score": 0
+  },
+  {
+   "term": "korean sunscreen",
+   "category": "Beauty & Skincare",
+   "sources": {},
+   "rising_sources": [],
+   "judged_sources": 0,
+   "score": 0
+  },
+  {
+   "term": "ceramide moisturizer",
+   "category": "Beauty & Skincare",
+   "sources": {},
+   "rising_sources": [],
+   "judged_sources": 0,
+   "score": 0
+  },
+  {
+   "term": "mini serum",
+   "category": "Beauty & Skincare",
+   "sources": {},
+   "rising_sources": [],
+   "judged_sources": 0,
+   "score": 0
+  },
+  {
+   "term": "magnesium glycinate",
+   "category": "Wellness",
+   "sources": {},
+   "rising_sources": [],
+   "judged_sources": 0,
+   "score": 0
+  },
+  {
+   "term": "melatonin gummies",
+   "category": "Wellness",
+   "sources": {},
+   "rising_sources": [],
+   "judged_sources": 0,
+   "score": 0
+  },
+  {
+   "term": "ashwagandha",
+   "category": "Wellness",
+   "sources": {},
+   "rising_sources": [],
+   "judged_sources": 0,
+   "score": 0
+  },
+  {
+   "term": "creatine",
+   "category": "Wellness",
+   "sources": {},
+   "rising_sources": [],
+   "judged_sources": 0,
+   "score": 0
+  },
+  {
+   "term": "lions mane",
+   "category": "Wellness",
+   "sources": {},
+   "rising_sources": [],
+   "judged_sources": 0,
+   "score": 0
+  },
+  {
+   "term": "collagen",
+   "category": "Wellness",
+   "sources": {},
+   "rising_sources": [],
+   "judged_sources": 0,
+   "score": 0
+  },
+  {
+   "term": "shilajit",
+   "category": "Wellness",
+   "sources": {},
+   "rising_sources": [],
+   "judged_sources": 0,
+   "score": 0
+  },
+  {
+   "term": "apple cider vinegar",
+   "category": "Wellness",
+   "sources": {},
+   "rising_sources": [],
+   "judged_sources": 0,
+   "score": 0
+  },
+  {
+   "term": "gut health",
+   "category": "Wellness",
+   "sources": {},
+   "rising_sources": [],
+   "judged_sources": 0,
+   "score": 0
+  },
+  {
+   "term": "electrolytes",
+   "category": "Wellness",
+   "sources": {},
+   "rising_sources": [],
+   "judged_sources": 0,
+   "score": 0
+  }
+ ],
+ "discovered": {
+  "google": [],
+  "reddit": [],
+  "reddit_note": "No successful Reddit collection yet."
+ }
+}

@@ -1,25 +1,48 @@
-name: Daily India Consumer Signal Refresh
+name: Daily consumer signal refresh
 
 on:
   schedule:
-    - cron: '30 2 * * *' # Runs daily at 08:00 AM IST (02:30 UTC)
-  workflow_dispatch:      # Enables manual 1-click run in the Actions tab
+    - cron: '30 2 * * *'   # 08:00 IST
+  workflow_dispatch:        # run manually from the Actions tab
+  push:
+    paths:
+      - 'data/imports/**'   # rebuild the summary when you add a CSV
+      - 'config/watchlist.json'
 
 permissions:
   contents: write
 
+concurrency:
+  group: signal-refresh
+  cancel-in-progress: false
+
 jobs:
-  update-signals:
+  refresh:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-python@v7
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
         with:
-          python-version: '3.13'
-      - run: python scripts/fetch_daily_signals.py
-      - run: |
+          python-version: '3.12'
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Collect (scheduled or manual run)
+        if: github.event_name != 'push'
+        env:
+          REDDIT_CLIENT_ID: ${{ secrets.REDDIT_CLIENT_ID }}
+          REDDIT_CLIENT_SECRET: ${{ secrets.REDDIT_CLIENT_SECRET }}
+          REDDIT_USERNAME: ${{ secrets.REDDIT_USERNAME }}
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+        run: python scripts/collect.py
+      - name: Rebuild summary only (imports or watchlist changed)
+        if: github.event_name == 'push'
+        run: python scripts/build_summary.py
+      - name: Commit data
+        run: |
           git config user.name "Signal Radar Bot"
-          git config user.email "bot@users.noreply.github.com"
-          git add data/daily_trends.json
-          git commit -m "chore: daily India consumer signals refresh" || exit 0
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/
+          git commit -m "data: refresh consumer signals" || exit 0
+          git pull --rebase
           git push

@@ -1,0 +1,3 @@
+tests/fixture_summary.json
+__pycache__/
+*.pyc
